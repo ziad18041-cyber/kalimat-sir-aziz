@@ -84,6 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .key1.on{background:var(--cream);color:var(--deep)}
 .key1.fresh{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
 .key1 .w1{font:calc(var(--u)*13) Lalezar;line-height:1;padding-top:calc(var(--u)*2.4);text-align:center}
+.key1 .v1.off{background:#5e8f8e;color:var(--deep)}
 .key1 .v1{position:absolute;top:calc(var(--u)*-2.6);left:50%;transform:translateX(-50%);background:var(--yel);color:var(--deep);font:calc(var(--u)*3.6) Lalezar;padding:calc(var(--u)*.7) calc(var(--u)*2.4) calc(var(--u)*.1);border-radius:99px}
 .ans{position:relative;min-width:calc(var(--u)*46);padding:calc(var(--u)*1.4) calc(var(--u)*4) calc(var(--u)*.6);border-radius:calc(var(--u)*2);background:var(--deep);box-shadow:0 calc(var(--u)*.8) 0 #022b2b;text-align:center;font:calc(var(--u)*6.4) Lalezar;color:#6fa5a4;letter-spacing:.06em}
 .ans.shown{background:var(--yel);color:var(--deep);box-shadow:0 calc(var(--u)*.8) 0 #a87800;letter-spacing:0}
@@ -600,7 +601,7 @@ function renderInto(st,R,p,first){
     h=teamBar(R,p)+`<div class="body r1">
     ${r.dec||r.mult>1?`<div class="rtitle">${r.dec?'<span class="tag">جولة حاسمة</span>':''}${r.mult>1?'<span class="tag" style="background:var(--yel);color:var(--deep);box-shadow:none">النقاط ×2</span>':''}</div>`:''}
     <div class="ans1 ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}">${r.ans?esc(r.ans):'؟ ؟ ؟'}</div>
-    <div class="key1 ${w?'on':''} ${changed?'fresh':''}">${ci>=0?`<span class="v1">${[500,400,300,200,100][ci]*r.mult}</span>`:''}<div class="w1">${w?esc(w):''}</div></div>
+    <div class="key1 ${w?'on':''} ${changed?'fresh':''}"><span class="v1 ${w?'':'off'}">${[500,400,300,200,100][Math.max(ci,0)]*r.mult}</span><div class="w1">${w?esc(w):''}</div></div>
     </div>`;
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
