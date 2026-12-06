@@ -235,7 +235,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 
 <div id="home">
   <div class="box">
-    <img src="logo.png" alt="كلمة السر">
+    <img src="logo-aziz.png" alt="كلمة السر">
     <p>افتح هذا الرابط على اللابتوب واختر «شاشة العرض»، وعلى جوالك اختر «لوحة التحكم».</p>
     <button class="bigbtn y" data-go="screen">شاشة العرض<small>للابتوب أو الشاشة الكبيرة</small></button>
     <button class="bigbtn" data-go="control">لوحة التحكم<small>لجوال المقدّم</small></button>
@@ -435,7 +435,7 @@ function renderNet(){const el=$('net1');if(!el)return;const now=Date.now();const
 function renderC(){
   const ep=EPS[S.ep]||EPS[0],T=S.teams;
   const tabs=[['intro','البداية'],['round','الجولات'],['final','الأخيرة'],['scores','النتيجة']];
-  let h=`<div class="ch"><img src="logo.png" alt=""><div class="st" id="net1"></div><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
+  let h=`<div class="ch"><img src="logo-aziz.png" alt=""><div class="st" id="net1"></div><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
   $('ctl').classList.toggle('set',cTab==='set');
   if(cTab==='set'){$('ctl').innerHTML=h+renderSet();bindC();renderNet();return}
   h+=`<div class="pvw"><div class="pvh"><span>اللي يشوفونه على الشاشة الحين</span><button data-a="pv">${pvOn?'إخفاء':'إظهار المعاينة'}</button></div><button class="khb ${kHide?'on':''}" data-a="kh">${kHide?'🔒 المفاتيح الجاية مخفية — اضغط لإظهارها':'👁 كل المفاتيح ظاهرة — اضغط لإخفاء الجاية'}</button>${pvOn?'<div class="pv"><div class="stage" id="pvStage"></div></div>':''}</div>`;
@@ -592,7 +592,7 @@ function renderS(first){renderInto($('stage'),R,prev||R,first)}
 function renderInto(st,R,p,first){
   let h='';
   if(R.phase==='intro'){
-    h=`<div class="body" style="inset:calc(var(--u)*3)"><img class="hero" src="logo.png" alt="كلمة السر">${R.ep?`<div class="ep">${esc(R.ep)}</div>`:''}${R.teams[0].n?`<div class="vs"><span>${esc(R.teams[0].n)}</span><i>ضد</i><span>${esc(R.teams[1].n)}</span></div>`:''}</div>`;
+    h=`<div class="body" style="inset:calc(var(--u)*3)"><img class="hero" src="logo-aziz.png" alt="كلمة السر">${R.ep?`<div class="ep">${esc(R.ep)}</div>`:''}${R.teams[0].n?`<div class="vs"><span>${esc(R.teams[0].n)}</span><i>ضد</i><span>${esc(R.teams[1].n)}</span></div>`:''}</div>`;
   }else if(R.phase==='round'){
     const r=R.r,pr=p.r||{},same=pr.label===r.label,ci=r.rev-1,w=ci>=0?r.keys[ci]:null;
     const changed=!first&&(!same||pr.rev!==r.rev);
@@ -609,7 +609,7 @@ function renderInto(st,R,p,first){
     <div class="fbig tring"><b class="tnum"></b></div></div>`;
   }else{
     const T=R.teams,lead=T[0].s===T[1].s?-1:(T[0].s>T[1].s?0:1);
-    h=`<div class="body" style="inset:calc(var(--u)*3);gap:calc(var(--u)*5)"><img src="logo.png" alt="" style="height:calc(var(--u)*13)"><div class="board">${T.map((t,i)=>`<div class="col ${R.showWin&&lead===i?'win':''}">${R.showWin&&lead===i?'<span class="crown">الفائز</span>':''}<div class="nm">${esc(t.n)}</div><div class="sc">${t.s}</div></div>`).join('')}</div>${R.showWin&&lead<0?'<div class="ep">تعادل!</div>':''}</div>`;
+    h=`<div class="body" style="inset:calc(var(--u)*3);gap:calc(var(--u)*5)"><img src="logo-aziz.png" alt="" style="height:calc(var(--u)*13)"><div class="board">${T.map((t,i)=>`<div class="col ${R.showWin&&lead===i?'win':''}">${R.showWin&&lead===i?'<span class="crown">الفائز</span>':''}<div class="nm">${esc(t.n)}</div><div class="sc">${t.s}</div></div>`).join('')}</div>${R.showWin&&lead<0?'<div class="ep">تعادل!</div>':''}</div>`;
   }
   st.innerHTML=h;
   st.querySelectorAll('.ft .fw').forEach(el=>{const box=el.parentNode,mw=box.clientWidth*.88,mh=box.clientHeight*.8;let f=box.clientHeight*.62;el.style.fontSize=f+'px';for(let i=0;i<40&&(el.scrollWidth>mw||el.offsetHeight>mh);i++){f*=.94;el.style.fontSize=f+'px'}});
