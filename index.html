@@ -376,7 +376,7 @@ function setTimer(sec,run){S.t={dur:sec*1000,rem:sec*1000,run:!!run&&sec>0,end:D
 function pack(){
   const p=puzzle(S.r.id)||{label:'',dec:false,a:'',k:['','','','','']};
   const fi=S.f.items,cur=fi[S.f.cur];
-  return {sid:S.sid,v:S.v,phase:S.phase,ep:(EPS[S.ep]||EPS[0]).name,teams:S.teams,showWin:S.showWin,
+  return {sid:S.sid,v:S.v,at:S.at||0,phase:S.phase,ep:(EPS[S.ep]||EPS[0]).name,teams:S.teams,showWin:S.showWin,
    r:{label:p.label,dec:p.dec,keys:p.k.map((w,i)=>i<S.r.rev?w:null),rev:S.r.rev,ans:S.r.shown?p.a:null,win:S.r.win,pts:S.r.pts,mult:p.dec&&S.cfg.dbl?2:1},
    t:{run:S.t.run,rem:tRem(),dur:S.t.dur},
    f:{team:S.f.team,cur:S.f.cur,over:S.f.over,items:fi.map(x=>({l:x.l,st:x.st,w:x.st===1?(x.ub?x.b:x.w):null})),gw:cur?(cur.ub?cur.b:cur.w):'',gl:cur?cur.l:''},
@@ -385,7 +385,7 @@ function pack(){
 function broadcast(){send('state',pack())}
 let VC=0;
 function bumpV(){VC=Math.max(VC,S.v||0)+1;S.v=VC}
-function commit(fx){if(fx)S.fx={k:fx,n:S.fx.n+1};bumpV();store.set('kalima-state',S);broadcast();renderC()}
+function commit(fx){if(fx)S.fx={k:fx,n:S.fx.n+1};S.at=Date.now();bumpV();store.set('kalima-state',S);broadcast();renderC()}
 function act(fn,fx){hist.push(clone(S));if(hist.length>60)hist.shift();fn();commit(fx)}
 
 function initControl(){
@@ -534,7 +534,7 @@ function doAct(a,d){
 }
 
 /* ================= SCREEN ================= */
-let R=null,prev=null,lastSid='',lastV=-1,lastFx=-1,tEnd=0,tRemL=0,tRun=false,tDur=0,lastTick=-1;
+let R=null,prev=null,lastSid='',lastV=-1,lastAt=0,lastFx=-1,tEnd=0,tRemL=0,tRun=false,tDur=0,lastTick=-1;
 function initScreen(){
   $('scr').classList.remove('hide');
   $('unlockBtn').addEventListener('click',()=>{ac();FX.whoosh();$('unlock').classList.add('hide');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
@@ -548,11 +548,13 @@ function initScreen(){
 function netS(){$('net').textContent=netState+(lastV<0?' · بانتظار لوحة التحكم':'')}
 function onState(m){
   if(!m||typeof m!=='object'||!m.r||!m.f||!Array.isArray(m.teams))return;
-  const newer=m.sid!==lastSid||m.v>lastV;
+  // only follow the control panel that was used most recently (an old tab left open can't take over)
+  const newer=lastV<0||(m.sid===lastSid?m.v>lastV:(m.at||0)>lastAt);
+  if(lastV>=0&&m.sid!==lastSid&&!newer)return;
   // timer always resync
   tRun=!!m.t.run;tDur=+m.t.dur||0;if(tRun)tEnd=performance.now()+(+m.t.rem||0);else tRemL=+m.t.rem||0;
   if(!newer)return;
-  const first=lastV<0;lastSid=m.sid;lastV=m.v;
+  const first=lastV<0;lastSid=m.sid;lastV=m.v;lastAt=Math.max(lastAt,m.at||0);
   prev=R;R=m;
   if(!first&&m.fx&&m.fx.n!==lastFx&&FX[m.fx.k])FX[m.fx.k]();
   lastFx=m.fx?m.fx.n:lastFx;
@@ -609,9 +611,9 @@ function loop(){
 /* ================= GIVER ================= */
 function initGiver(){
   $('gvr').classList.remove('hide');
-  let G=null,gs='',gv=-1;
+  let G=null,gs='',gv=-1,ga=0;
   const draw=()=>{const f=G&&G.f;$('gvrIn').innerHTML=!G?'<div class="s">بانتظار لوحة التحكم…</div>':G.phase!=='final'?'<div class="s">هذه الشاشة تعرض كلمة الجولة الأخيرة فقط.<br>بانتظار الجولة الأخيرة…</div>':f.over?`<div class="l">انتهت الجولة</div><div class="w">${f.items.filter(x=>x.st===1).length} / ${f.items.length}</div>`:`<div class="l">حرف ${esc(f.gl)}</div><div class="w">${esc(f.gw)}</div><div class="s">${esc(G.teams[f.team]?G.teams[f.team].n:'')}</div>`};
-  listen('state',m=>{if(!m||!m.f||!Array.isArray(m.teams))return;if(m.sid===gs&&m.v<=gv)return;gs=m.sid;gv=m.v;G=m;draw()});
+  listen('state',m=>{if(!m||!m.f||!Array.isArray(m.teams))return;if(gv>=0&&(m.sid===gs?m.v<=gv:(m.at||0)<=ga))return;gs=m.sid;gv=m.v;ga=Math.max(ga,m.at||0);G=m;draw()});
   startRoom(()=>{});
   const ping=()=>send('ping',{id:myId,role:'giver'});ping();setInterval(ping,3000);
   draw();
