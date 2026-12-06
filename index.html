@@ -99,6 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .low .prg{stroke:var(--red)}
 .low b{color:#ffd2c9}
 /* intro & scores */
+.hero.solo{width:auto;height:calc(var(--u)*44);max-width:calc(var(--u)*90);animation:none}
 .hero{width:calc(var(--u)*44);filter:drop-shadow(0 calc(var(--u)*.8) 0 rgba(2,43,43,.45));animation:float 4s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(calc(var(--u)*-1)) rotate(-1deg)}}
 .ep{font:calc(var(--u)*3.4) Lalezar;background:var(--deep);border-radius:99px;padding:calc(var(--u)*.8) calc(var(--u)*3) calc(var(--u)*.1);box-shadow:0 calc(var(--u)*.5) 0 #022b2b}
@@ -592,7 +593,7 @@ function renderS(first){renderInto($('stage'),R,prev||R,first)}
 function renderInto(st,R,p,first){
   let h='';
   if(R.phase==='intro'){
-    h=`<div class="body" style="inset:calc(var(--u)*3)"><img class="hero" src="logo-aziz.png" alt="كلمة السر">${R.ep?`<div class="ep">${esc(R.ep)}</div>`:''}${R.teams[0].n?`<div class="vs"><span>${esc(R.teams[0].n)}</span><i>ضد</i><span>${esc(R.teams[1].n)}</span></div>`:''}</div>`;
+    h=`<div class="body" style="inset:calc(var(--u)*3)"><img class="hero solo" src="logo-aziz.png" alt="كلمة السر"></div>`;
   }else if(R.phase==='round'){
     const r=R.r,pr=p.r||{},same=pr.label===r.label,ci=r.rev-1,w=ci>=0?r.keys[ci]:null;
     const changed=!first&&(!same||pr.rev!==r.rev);
