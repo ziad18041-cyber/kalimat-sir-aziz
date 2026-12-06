@@ -193,6 +193,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .krow{display:flex;justify-content:space-between;align-items:center;background:var(--deep2);border-radius:10px;padding:8px 12px;font-weight:700;opacity:.6}
 .krow b{font:30px Lalezar;vertical-align:middle;margin-inline-start:4px}
 .krow .kx{font-style:normal;letter-spacing:2px;opacity:.7}
+.kedit{display:grid;gap:4px;margin:10px 0}
+.kedit label{font-weight:800;font-size:13px;opacity:.8;margin-top:4px}
+.kedit input{min-height:46px;border-radius:10px;border:0;padding:0 12px;font:22px Lalezar;background:var(--cream);color:var(--deep)}
 .khb{display:block;width:100%;min-height:44px;margin:0 0 8px;border-radius:10px;background:var(--deep);font-weight:800;font-size:14px}
 .khb.on{background:var(--yel);color:var(--deep)}
 .krow.on{opacity:1;background:var(--cream);color:var(--deep)}
@@ -385,7 +388,7 @@ function route(){const h=location.hash.slice(1);if(started&&started!==h){locatio
 window.addEventListener('hashchange',route);
 
 /* ================= CONTROL ================= */
-let S,EPS,hist=[],screens={},cTab='play',confirmReset=false,editErr='',pvPrev=null,pvOn=store.get('kalima-pv',true),kHide=store.get('kalima-khide',false);
+let S,EPS,hist=[],screens={},cTab='play',confirmReset=false,editErr='',pvPrev=null,pvOn=store.get('kalima-pv',true),kEdit=false,kErr='',kHide=store.get('kalima-khide',false);
 function freshState(epIdx){
   const ep=EPS[epIdx]||EPS[0];
   return {sid:myId,v:1,ep:epIdx,phase:'intro',teams:S?S.teams.map(t=>({n:t.n,s:0})):[{n:'الفريق الأول',s:0},{n:'الفريق الثاني',s:0}],
@@ -450,8 +453,14 @@ function renderC(){
     const ids=ep.rounds.map((_,i)=>'r'+i).concat(ep.backups.map((_,i)=>'b'+i));
     h+=`<div class="card"><div class="chips">${ids.map(id=>`<button class="${id===S.r.id?'on':''} ${S.r.done[id]?'done':''}" data-a="round" data-v="${id}">${id[0]==='r'?(+id.slice(1)+1):'احتياط '+BK[+id.slice(1)]}</button>`).join('')}</div>`;
     if(p){
-      h+=`<div class="secret"><b>${esc(p.a)}</b><span>${esc(p.label)}${p.dec?' · حاسمة':''}${mult>1?' · نقاط ×2':''}<br>الجواب لك فقط</span></div>`;
-      h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em></div>`).join('')}</div>`;
+      if(kEdit){
+        h+=`<div class="kedit"><label>الجواب</label><input id="kA" type="text" value="${esc(p.a)}">${p.k.map((w,i)=>`<label>مفتاح ${i+1} (${VALS[i]*mult})</label><input id="kK${i}" type="text" value="${esc(w)}">`).join('')}
+        ${kErr?`<p class="note" style="color:#ffb4a8">${kErr}</p>`:''}<div class="row r2"><button class="btn g" data-a="ksave">حفظ ✓</button><button class="btn" data-a="kedit">إلغاء</button></div></div>`;
+      }else{
+        h+=`<div class="secret"><b>${esc(p.a)}</b><span>${esc(p.label)}${p.dec?' · حاسمة':''}${mult>1?' · نقاط ×2':''}<br>الجواب لك فقط</span></div>`;
+        h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em></div>`).join('')}</div>`;
+        h+=`<div class="row"><button class="btn" data-a="kedit">✏️ عدّل الجواب والمفاتيح</button></div>`;
+      }
       const val=rev?VALS[rev-1]*mult:0;
       if(!S.r.shown){
         h+=`<div class="row"><button class="btn y xl" data-a="reveal" ${rev>=5?'disabled':''}>${rev>=5?'انكشفت كل المفاتيح':`اكشف مفتاح ${rev+1} (${VALS[rev]*mult})`}</button></div>`;
@@ -523,6 +532,11 @@ function bindC(){$('ctl').querySelectorAll('[data-a]').forEach(b=>b.addEventList
 function doAct(a,d){
   const T=S.teams;
   switch(a){
+  case 'kedit':kEdit=!kEdit;kErr='';renderC();break;
+  case 'ksave':{const id=S.r.id,ep=EPS[S.ep];const arr=id[0]==='r'?ep.rounds:ep.backups,i=+id.slice(1),row=arr[i];if(!row)break;
+    const A=$('kA').value.trim(),K=[0,1,2,3,4].map(j=>$('kK'+j).value.trim());
+    if(!A||K.some(k=>!k)){kErr='لازم تكتب الجواب والخمس مفاتيح كلها';renderC();break}
+    arr[i]=[A,K];store.set('kalima-eps',EPS);kEdit=false;kErr='';act(()=>{},'');break}
   case 'kh':kHide=!kHide;store.set('kalima-khide',kHide);renderC();break;
   case 'pv':pvOn=!pvOn;store.set('kalima-pv',pvOn);pvPrev=null;renderC();break;
   case 'tab':cTab=d.v;confirmReset=false;editErr='';renderC();break;
