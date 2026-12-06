@@ -210,6 +210,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .tmr{display:flex;align-items:center;gap:8px;margin-top:10px}
 .tmr .t{font:32px Lalezar;min-width:70px;text-align:center;padding-top:4px}
 .tmr .btn{flex:1}
+.fsets button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;line-height:1.2}
+.fsets button small{font-size:11px;opacity:.75;font-weight:700}
 .fpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
 .fpad button{min-height:78px;border-radius:12px;background:var(--deep2);font:34px Lalezar;padding-top:6px;line-height:1}
 .fpad button small{display:block;font:700 11px Tajawal;opacity:.75;margin-top:2px}
@@ -277,6 +279,13 @@ const DEFAULT_EPS=[
  final:[['أ','أسد','أرنب'],['ب','برتقال','بيت'],['ت','تمر','تفاح'],['ث','ثلج','ثعلب'],['ج','جبل','جزر'],['ح','حصان','حليب'],['خ','خبز','خروف'],['د','دُبّ','دراجة'],['ذ','ذهب','ذيل'],['ر','ريشة','رز']]}
 ];
 const BK=['أ','ب'];
+const EXTRA_FINALS=[
+[['ز','زرافة','زيتون'],['س','سمكة','سرير'],['ش','شمعة','شجرة'],['ص','صقر','صحن'],['ض','ضفدع','ضوء'],['ط','طماطم','طائرة'],['ظ','ظرف','ظل'],['ع','عنب','عصفور'],['غ','غزال','غيمة'],['ف','فراولة','فيل']],
+[['ق','قطة','قلم'],['ك','كرسي','كعك'],['ل','ليمون','لؤلؤ'],['م','موز','مفتاح'],['ن','نملة','نخلة'],['ه','هدهد','هاتف'],['و','وردة','وسادة'],['ي','يد','يمامة'],['ب','بطة','بحر'],['ت','تمساح','تاج']],
+[['س','سيف','سكين'],['ف','فنجان','فأر'],['ج','جمل','جوال'],['د','دجاجة','دلّة'],['ر','رمان','رمل'],['ش','شمس','شاورما'],['ع','عقرب','علم'],['ح','حذاء','حمامة'],['ك','كمثرى','كتاب'],['م','مطر','ملعقة']],
+[['ب','بيض','باب'],['ت','توت','تلفاز'],['خ','خيار','خاتم'],['ز','زبدة','زر'],['ص','صابون','صندوق'],['ط','طاووس','طبل'],['ق','قمر','قارب'],['ل','لحم','لعبة'],['ن','نمر','نظارة'],['و','ورق','وعاء']]
+];
+const fGroups=()=>[(EPS[S.ep]||EPS[0]).final].concat(EXTRA_FINALS);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -489,7 +498,7 @@ function renderC(){applyZoom();
     h+=`<div class="card"><h3>الجولة الأخيرة · ${ok} من ${it.length}</h3><div class="chips">${T.map((t,i)=>`<button class="${S.f.team===i?'on':''}" data-a="fteam" data-v="${i}">يلعب: ${esc(t.n)}</button>`).join('')}</div>`;
     h+=timerRow(S.cfg.ft,true);
     h+=`<div class="fpad">${it.map((x,i)=>`<button class="${x.st===1?'ok':''}" data-a="ftog" data-v="${i}">${esc(x.l)}<small>${esc(x.w)}</small></button>`).join('')}</div>`;
-    h+=`<p class="note">اضغط الحرف اللي جاوبوا عليه صح ويتلوّن على الشاشة. لو ضغطت غلط اضغطه مرة ثانية يرجع.</p><div class="row"><button class="btn" data-a="freset">إعادة الجولة الأخيرة</button></div></div>`;
+    h+=`<p class="note">اضغط الحرف اللي جاوبوا عليه صح ويتلوّن على الشاشة. لو ضغطت غلط اضغطه مرة ثانية يرجع.</p><h3 style="margin-top:14px">احتياط — بدّل الحروف بمجموعة ثانية</h3><div class="chips fsets">${fGroups().map((g,i)=>`<button class="${(S.f.set||0)===i?'on':''}" data-a="fset" data-v="${i}">المجموعة ${i+1}<small>${g.map(x=>x[0]).join(' ')}</small></button>`).join('')}</div><div class="row"><button class="btn" data-a="freset">إعادة الجولة الأخيرة</button></div></div>`;
   }else{
     const lead=T[0].s===T[1].s?-1:(T[0].s>T[1].s?0:1);
     h+=`<div class="card"><h3>النتيجة</h3><p class="note">${lead<0?'تعادل حاليًا.':'المتصدّر: '+esc(T[lead].n)}</p><div class="row"><button class="btn y xl" data-a="winner">${S.showWin?'أخفِ إعلان الفائز':'أعلن الفائز'}</button></div></div>`;
@@ -544,6 +553,7 @@ function doAct(a,d){
   const T=S.teams;
   switch(a){
   case 'zoom':cZoom=Math.max(.6,Math.min(1.8,Math.round((cZoom+(+d.v)*.1)*10)/10));store.set('kalima-zoom',cZoom);applyZoom();renderC();break;
+  case 'fset':{const g=fGroups()[+d.v];if(!g)break;act(()=>{S.f.set=+d.v;S.f.items=g.map(x=>({l:x[0],w:x[1],b:x[2],st:0,ub:false}));S.f.cur=0;S.f.over=false;setTimer(S.cfg.ft,false)},'whoosh');break}
   case 'kedit':kEdit=!kEdit;kErr='';renderC();break;
   case 'ksave':{const id=S.r.id,ep=EPS[S.ep];const arr=id[0]==='r'?ep.rounds:ep.backups,i=+id.slice(1),row=arr[i];if(!row)break;
     const A=$('kA').value.trim(),K=[0,1,2,3,4].map(j=>$('kK'+j).value.trim());
