@@ -50,8 +50,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{position:absolute;inset:calc(var(--u)*1.6) calc(var(--u)*2) auto;height:calc(var(--u)*7.5);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2)}
 .team{display:flex;align-items:center;gap:calc(var(--u)*1);background:var(--deep);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*.6) calc(var(--u)*.7) calc(var(--u)*.6) calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.5) 0 #022b2b;min-width:calc(var(--u)*26)}
-.bar .team,.bar .team.b{min-width:0;padding:calc(var(--u)*.6)}
-.bar .team .sc{font-size:calc(var(--u)*4.2);min-width:calc(var(--u)*12)}
+.bar{top:calc(var(--u)*.6)!important;height:calc(var(--u)*9.4)!important}
+.bar .team,.bar .team.b{min-width:0;padding:0;background:none!important;box-shadow:none!important}
+.bar .team .sc{background:none!important;box-shadow:none!important;color:var(--yel);font-size:calc(var(--u)*9);line-height:1;padding:calc(var(--u)*1.6) calc(var(--u)*1) 0;min-width:0;border-radius:0}
 .team.b{flex-direction:row-reverse;padding:calc(var(--u)*.6) calc(var(--u)*1.6) calc(var(--u)*.6) calc(var(--u)*.7)}
 .team .nm{flex:1;font:700 calc(var(--u)*1.9) Tajawal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .team .sc{font:calc(var(--u)*3.6) Lalezar;background:var(--yel);color:var(--deep);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.4) calc(var(--u)*1.2) 0;min-width:calc(var(--u)*9);text-align:center}
