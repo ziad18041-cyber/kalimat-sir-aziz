@@ -92,6 +92,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .col.win .sc{color:var(--deep)}
 .crown{position:absolute;top:calc(var(--u)*-4.2);left:50%;transform:translateX(-50%);font:calc(var(--u)*3) Lalezar;background:var(--red);color:#fff;border-radius:99px;padding:calc(var(--u)*.5) calc(var(--u)*2) 0;white-space:nowrap}
 /* final */
+.fz{position:absolute;inset:calc(var(--u)*2.5) calc(var(--u)*3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2.2)}
+.fts{display:grid;gap:calc(var(--u)*.8);direction:rtl}
+.ft{width:var(--ts);height:var(--ts);border-radius:calc(var(--u)*1.4);background:var(--deep2);box-shadow:0 calc(var(--u)*.6) 0 #022b2b;display:grid;place-items:center;font:calc(var(--ts)*.62) Lalezar;padding-top:calc(var(--ts)*.12);color:#fff;transition:background .25s,color .25s}
+.ft.ok{background:var(--yel);color:var(--deep);box-shadow:0 calc(var(--u)*.6) 0 #a87800}
+.ft.fresh{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+.fbig{min-width:calc(var(--u)*22);text-align:center;background:var(--cream);color:var(--deep);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1.4) calc(var(--u)*4) calc(var(--u)*.2);box-shadow:0 calc(var(--u)*.8) 0 var(--deep)}
+.fbig b{font:calc(var(--u)*13) Lalezar;line-height:1;display:block}
+.fbig.low{background:var(--red);color:#fff;box-shadow:0 calc(var(--u)*.8) 0 #8d2a1b}
 .fwrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(var(--u)*3);width:100%}
 .fdial{position:relative;width:calc(var(--u)*27);height:calc(var(--u)*27);border-radius:50%;background:var(--cream);box-shadow:0 calc(var(--u)*1) 0 var(--deep),inset 0 0 0 calc(var(--u)*1.6) var(--deep2);display:grid;place-items:center}
 .fdial .ltr{font:calc(var(--u)*13) Lalezar;color:var(--deep);padding-top:calc(var(--u)*2.4)}
@@ -165,6 +173,10 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .tmr{display:flex;align-items:center;gap:8px;margin-top:10px}
 .tmr .t{font:32px Lalezar;min-width:70px;text-align:center;padding-top:4px}
 .tmr .btn{flex:1}
+.fpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.fpad button{min-height:78px;border-radius:12px;background:var(--deep2);font:34px Lalezar;padding-top:6px;line-height:1}
+.fpad button small{display:block;font:700 11px Tajawal;opacity:.75;margin-top:2px}
+.fpad button.ok{background:var(--yel);color:var(--deep)}
 .flist{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
 .flist button{min-height:52px;border-radius:10px;background:var(--deep2);font:22px Lalezar;padding-top:4px;line-height:1}
 .flist button small{display:block;font:700 10px Tajawal}
@@ -416,15 +428,11 @@ function renderC(){
     }
     h+=`</div>`;
   }else if(S.phase==='final'){
-    const it=S.f.items,cur=it[S.f.cur],ok=it.filter(x=>x.st===1).length;
+    const it=S.f.items,ok=it.filter(x=>x.st===1).length;
     h+=`<div class="card"><h3>الجولة الأخيرة · ${ok} من ${it.length}</h3><div class="chips">${T.map((t,i)=>`<button class="${S.f.team===i?'on':''}" data-a="fteam" data-v="${i}">يلعب: ${esc(t.n)}</button>`).join('')}</div>`;
-    if(cur){
-      h+=`<div class="secret"><b>${esc(cur.l)} · ${esc(cur.ub?cur.b:cur.w)}</b><span>${cur.ub?'الكلمة الاحتياطية':'احتياط: '+esc(cur.b)}</span></div>`;
-      h+=`<div class="row"><button class="btn g xl" data-a="fok" ${cur.st===1?'disabled':''}>صح ✓</button></div><div class="row r2"><button class="btn c" data-a="fskip">تخطّي</button><button class="btn" data-a="fsub">${cur.ub?'رجّع الكلمة الأصلية':'استخدم الاحتياط'}</button></div>`;
-    }
     h+=timerRow(S.cfg.ft,true);
-    h+=`<div class="flist">${it.map((x,i)=>`<button class="${x.st===1?'ok':x.st===2?'skip':''} ${i===S.f.cur?'cur':''}" data-a="fgo" data-v="${i}">${esc(x.l)}<small>${x.st===1?'صح':x.st===2?'متخطّاة':''}</small></button>`).join('')}</div>`;
-    h+=`<p class="note">تقدر تضغط أي حرف تنتقل له. «تخطّي» يرجع له بعد ما تخلص الباقي.</p><div class="row"><button class="btn" data-a="freset">إعادة الجولة الأخيرة</button></div></div>`;
+    h+=`<div class="fpad">${it.map((x,i)=>`<button class="${x.st===1?'ok':''}" data-a="ftog" data-v="${i}">${esc(x.l)}<small>${esc(x.w)}</small></button>`).join('')}</div>`;
+    h+=`<p class="note">اضغط الحرف اللي جاوبوا عليه صح ويتلوّن على الشاشة. لو ضغطت غلط اضغطه مرة ثانية يرجع.</p><div class="row"><button class="btn" data-a="freset">إعادة الجولة الأخيرة</button></div></div>`;
   }else{
     const lead=T[0].s===T[1].s?-1:(T[0].s>T[1].s?0:1);
     h+=`<div class="card"><h3>النتيجة</h3><p class="note">${lead<0?'تعادل حاليًا.':'المتصدّر: '+esc(T[lead].n)}</p><div class="row"><button class="btn y xl" data-a="winner">${S.showWin?'أخفِ إعلان الفائز':'أعلن الفائز'}</button></div></div>`;
@@ -493,6 +501,7 @@ function doAct(a,d){
   case 'fok':act(()=>{S.f.items[S.f.cur].st=1;const n=fNext();if(n<0){S.f.over=true;S.t.rem=tRem();S.t.run=false}else S.f.cur=n},S.f.items.filter(x=>x.st!==1).length===1?'win':'correct');break;
   case 'fskip':act(()=>{const c=S.f.items[S.f.cur];if(c.st!==1)c.st=2;const n=fNext();if(n>=0)S.f.cur=n},'skip');break;
   case 'fsub':act(()=>{const c=S.f.items[S.f.cur];c.ub=!c.ub},'');break;
+  case 'ftog':{const x=S.f.items[+d.v];if(!x)break;const on=x.st!==1;act(()=>{x.st=on?1:0;const left=S.f.items.filter(y=>y.st!==1).length;if(!left){S.f.over=true;S.t.rem=tRem();S.t.run=false}else S.f.over=false},on?(S.f.items.filter(y=>y.st!==1).length===1?'win':'correct'):'');break}
   case 'fgo':act(()=>{S.f.cur=+d.v},'');break;
   case 'freset':act(()=>{S.f.items.forEach(x=>{x.st=0;x.ub=false});S.f.cur=0;S.f.over=false;setTimer(S.cfg.ft,false)},'whoosh');break;
   case 'winner':act(()=>{S.showWin=!S.showWin},S.showWin?'':'win');break;
@@ -554,12 +563,11 @@ function renderInto(st,R,p,first){
     <div class="ans ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}"><span class="lab">كلمة السر</span>${r.ans?esc(r.ans):'؟ ؟ ؟'}${r.ans&&r.win>=0?`<div class="gain">${esc(R.teams[r.win].n)} ${r.pts}+</div>`:''}</div></div>
     <div class="ring tring">${ringSVG(42,9)}<b class="tnum"></b></div>`;
   }else if(R.phase==='final'){
-    const f=R.f,pf=p.f||{items:[]},ok=f.items.filter(x=>x.st===1).length,cur=f.items[f.cur];
-    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="tile ${x.st===1?'ok':x.st===2?'skip':''} ${i===f.cur&&x.st!==1&&!f.over?'cur':''} ${was&&was.st!==x.st?'fresh':''}">${esc(x.l)}${x.st===1?`<small>${esc(x.w)}</small>`:x.st===2?'<small>مؤجّلة</small>':''}</div>`});
-    h=teamBar(R,p)+`<div class="body"><div class="rtitle"><span>الجولة الأخيرة</span><span class="tag" style="animation:none;background:var(--deep);box-shadow:none">${esc(R.teams[f.team]?R.teams[f.team].n:'')}</span></div>
-    <div class="fwrap"><div class="tiles">${tiles.join('')}</div>
-    <div class="fdial tring ${pf.cur!==f.cur?'fresh':''}">${ringSVG(47,4)}<span class="ltr">${f.over?ok:esc(cur?cur.l:'')}</span><span class="tm tnum"></span></div>
-    <div class="fcount"><div class="big">${ok}</div><div class="sm">من ${f.items.length} صح</div>${f.over?'<div class="fdone" style="margin-top:calc(var(--u)*2)">انتهت الجولة</div>':''}</div></div></div>`;
+    const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
+    const ts=Math.min(94/cols,33/rows)-1;
+    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}">${esc(x.l)}</div>`});
+    h=`<div class="fz" style="--ts:calc(var(--u)*${ts.toFixed(2)})"><div class="fts" style="grid-template-columns:repeat(${cols},var(--ts))">${tiles.join('')}</div>
+    <div class="fbig tring"><b class="tnum"></b></div></div>`;
   }else{
     const T=R.teams,lead=T[0].s===T[1].s?-1:(T[0].s>T[1].s?0:1);
     h=`<div class="body" style="inset:calc(var(--u)*3);gap:calc(var(--u)*5)"><img src="logo.png" alt="" style="height:calc(var(--u)*13)"><div class="board">${T.map((t,i)=>`<div class="col ${R.showWin&&lead===i?'win':''}">${R.showWin&&lead===i?'<span class="crown">الفائز</span>':''}<div class="nm">${esc(t.n)}</div><div class="sc">${t.s}</div></div>`).join('')}</div>${R.showWin&&lead<0?'<div class="ep">تعادل!</div>':''}</div>`;
