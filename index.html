@@ -42,6 +42,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{position:absolute;inset:calc(var(--u)*1.6) calc(var(--u)*2) auto;height:calc(var(--u)*7.5);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2)}
 .team{display:flex;align-items:center;gap:calc(var(--u)*1);background:var(--deep);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*.6) calc(var(--u)*.7) calc(var(--u)*.6) calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.5) 0 #022b2b;min-width:calc(var(--u)*26)}
+.bar .team,.bar .team.b{min-width:0;padding:calc(var(--u)*.6)}
+.bar .team .sc{font-size:calc(var(--u)*4.2);min-width:calc(var(--u)*12)}
 .team.b{flex-direction:row-reverse;padding:calc(var(--u)*.6) calc(var(--u)*1.6) calc(var(--u)*.6) calc(var(--u)*.7)}
 .team .nm{flex:1;font:700 calc(var(--u)*1.9) Tajawal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .team .sc{font:calc(var(--u)*3.6) Lalezar;background:var(--yel);color:var(--deep);border-radius:calc(var(--u)*1);padding:calc(var(--u)*.4) calc(var(--u)*1.2) 0;min-width:calc(var(--u)*9);text-align:center}
@@ -563,7 +565,7 @@ function onState(m){
 function remS(){return tRun?Math.max(0,tEnd-performance.now()):tRemL}
 function ringSVG(r,w){const c=2*Math.PI*r;return `<svg viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="${r}" stroke-width="${w}"/><circle class="prg tprg" cx="50" cy="50" r="${r}" stroke-width="${w}" stroke-dasharray="${c}" stroke-dashoffset="0"/></svg>`}
 function teamBar(R,p){
-  return `<div class="bar">${R.teams.map((t,i)=>`<div class="team ${i?'b':''} ${p.teams[i]&&p.teams[i].s!==t.s?'bump':''}"><span class="nm">${esc(t.n)}</span><span class="sc">${t.s}</span></div>`).join(`<div class="mid"><img src="logo.png" alt=""></div>`)}</div>`;
+  return `<div class="bar">${R.teams.map((t,i)=>`<div class="team ${i?'b':''} ${p.teams[i]&&p.teams[i].s!==t.s?'bump':''}"><span class="sc">${t.s}</span></div>`).join(`<div class="mid"></div>`)}</div>`;
 }
 function renderS(first){renderInto($('stage'),R,prev||R,first)}
 function renderInto(st,R,p,first){
