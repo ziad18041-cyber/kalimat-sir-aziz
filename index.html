@@ -75,12 +75,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .key.cur .k{outline:calc(var(--u)*.45) solid var(--yel);outline-offset:calc(var(--u)*.35)}
 .key .n{font:calc(var(--u)*1.5) Tajawal;font-weight:800;opacity:.55;position:absolute;bottom:calc(var(--u)*1)}
 .dial{width:calc(var(--u)*7);height:calc(var(--u)*7)}
-.body.r1{gap:calc(var(--u)*3.2)}
-.ans1{min-width:calc(var(--u)*50);max-width:90%;padding:calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*.4);border-radius:calc(var(--u)*2.2);background:var(--yel);color:var(--deep);text-align:center;font:calc(var(--u)*7.5) Lalezar;line-height:1.1;position:relative}
+.body.r1{gap:calc(var(--u)*2.4);top:calc(var(--u)*10.5)}
+.ans1{width:calc(var(--u)*72);height:calc(var(--u)*16);display:grid;place-items:center;padding-top:calc(var(--u)*2);border-radius:calc(var(--u)*2.6);background:var(--yel);color:var(--deep);text-align:center;font:calc(var(--u)*10.5) Lalezar;line-height:1;position:relative}
 .ans1:not(.shown){color:rgba(4,64,64,.55)}
 .ans1.fresh{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
 .ans1 .gain{position:absolute;left:50%;bottom:calc(var(--u)*-4.6);transform:translateX(-50%);white-space:nowrap;font:calc(var(--u)*3) Lalezar;color:#fff}
-.key1{position:relative;width:calc(var(--u)*72);height:calc(var(--u)*25);border-radius:calc(var(--u)*2.6);background:var(--deep);display:grid;place-items:center;margin-top:calc(var(--u)*2)}
+.key1{position:relative;width:calc(var(--u)*72);height:calc(var(--u)*23);border-radius:calc(var(--u)*2.6);background:var(--deep);display:grid;place-items:center;}
 .key1.on{background:var(--cream);color:var(--deep)}
 .key1.fresh{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
 .key1 .w1{font:calc(var(--u)*13) Lalezar;line-height:1;padding-top:calc(var(--u)*2.4);text-align:center}
@@ -596,7 +596,7 @@ function renderInto(st,R,p,first){
     h=teamBar(R,p)+`<div class="body r1">
     ${r.dec||r.mult>1?`<div class="rtitle">${r.dec?'<span class="tag">جولة حاسمة</span>':''}${r.mult>1?'<span class="tag" style="background:var(--yel);color:var(--deep);box-shadow:none">النقاط ×2</span>':''}</div>`:''}
     <div class="ans1 ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}">${r.ans?esc(r.ans):'؟ ؟ ؟'}</div>
-    <div class="key1 ${w?'on':''} ${changed?'fresh':''}">${ci>=0?`<span class="v1">${[500,400,300,200,100][ci]*r.mult}</span>`:''}<div class="w1">${w?esc(w):''}</div></div>
+    <div class="key1 ${w?'on':''} ${changed?'fresh':''}"><div class="w1">${w?esc(w):''}</div></div>
     </div>`;
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
