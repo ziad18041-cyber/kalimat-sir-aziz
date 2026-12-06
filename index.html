@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .fts{display:grid;gap:calc(var(--u)*.8);direction:rtl}
 .ft{width:var(--ts);height:var(--ts);border-radius:calc(var(--u)*1.4);background:var(--deep2);box-shadow:0 calc(var(--u)*.6) 0 #022b2b;display:grid;place-items:center;font:calc(var(--ts)*.62) Lalezar;padding-top:calc(var(--ts)*.12);color:#fff;transition:background .25s,color .25s}
 .ft{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
-.ft .fw{font-size:calc(var(--ts)*.25);margin-top:calc(var(--ts)*.12);max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft .fw{white-space:nowrap;line-height:1;display:inline-block;padding-top:calc(var(--ts)*.1)}
 .ft.ok .fl{font-size:calc(var(--ts)*.38)}
 .ft.ok{background:var(--yel);color:var(--deep);box-shadow:0 calc(var(--u)*.6) 0 #a87800}
 .ft.fresh{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
@@ -604,7 +604,7 @@ function renderInto(st,R,p,first){
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
     const ts=Math.min(94/cols,33/rows)-1;
-    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}"><span class="fl">${esc(x.l)}</span>${x.st===1&&x.w?`<span class="fw">${esc(x.w)}</span>`:''}</div>`});
+    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}">${x.st===1&&x.w?`<span class="fw">${esc(x.w)}</span>`:`<span class="fl">${esc(x.l)}</span>`}</div>`});
     h=`<div class="fz" style="--ts:calc(var(--u)*${ts.toFixed(2)})"><div class="fts" style="grid-template-columns:repeat(${cols},var(--ts))">${tiles.join('')}</div>
     <div class="fbig tring"><b class="tnum"></b></div></div>`;
   }else{
@@ -612,6 +612,7 @@ function renderInto(st,R,p,first){
     h=`<div class="body" style="inset:calc(var(--u)*3);gap:calc(var(--u)*5)"><img src="logo.png" alt="" style="height:calc(var(--u)*13)"><div class="board">${T.map((t,i)=>`<div class="col ${R.showWin&&lead===i?'win':''}">${R.showWin&&lead===i?'<span class="crown">الفائز</span>':''}<div class="nm">${esc(t.n)}</div><div class="sc">${t.s}</div></div>`).join('')}</div>${R.showWin&&lead<0?'<div class="ep">تعادل!</div>':''}</div>`;
   }
   st.innerHTML=h;
+  st.querySelectorAll('.ft .fw').forEach(el=>{const box=el.parentNode,mw=box.clientWidth*.88,mh=box.clientHeight*.8;let f=box.clientHeight*.62;el.style.fontSize=f+'px';for(let i=0;i<40&&(el.scrollWidth>mw||el.offsetHeight>mh);i++){f*=.94;el.style.fontSize=f+'px'}});
   const fl=st.querySelectorAll('.key[data-flip]');
   if(fl.length)requestAnimationFrame(()=>requestAnimationFrame(()=>fl.forEach(k=>k.classList.add('on'))));
 }
