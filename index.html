@@ -115,6 +115,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .fz{position:absolute;inset:calc(var(--u)*2.5) calc(var(--u)*3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*2.2)}
 .fts{display:grid;gap:calc(var(--u)*.8);direction:rtl}
 .ft{width:var(--ts);height:var(--ts);border-radius:calc(var(--u)*1.4);background:var(--deep2);box-shadow:0 calc(var(--u)*.6) 0 #022b2b;display:grid;place-items:center;font:calc(var(--ts)*.62) Lalezar;padding-top:calc(var(--ts)*.12);color:#fff;transition:background .25s,color .25s}
+.ft{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ft .fw{font-size:calc(var(--ts)*.25);margin-top:calc(var(--ts)*.12);max-width:94%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ft.ok .fl{font-size:calc(var(--ts)*.38)}
 .ft.ok{background:var(--yel);color:var(--deep);box-shadow:0 calc(var(--u)*.6) 0 #a87800}
 .ft.fresh{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .fbig{min-width:calc(var(--u)*22);text-align:center;background:var(--cream);color:var(--deep);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*1.4) calc(var(--u)*4) calc(var(--u)*.2);box-shadow:0 calc(var(--u)*.8) 0 var(--deep)}
@@ -601,7 +604,7 @@ function renderInto(st,R,p,first){
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
     const ts=Math.min(94/cols,33/rows)-1;
-    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}">${esc(x.l)}</div>`});
+    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}"><span class="fl">${esc(x.l)}</span>${x.st===1&&x.w?`<span class="fw">${esc(x.w)}</span>`:''}</div>`});
     h=`<div class="fz" style="--ts:calc(var(--u)*${ts.toFixed(2)})"><div class="fts" style="grid-template-columns:repeat(${cols},var(--ts))">${tiles.join('')}</div>
     <div class="fbig tring"><b class="tnum"></b></div></div>`;
   }else{
