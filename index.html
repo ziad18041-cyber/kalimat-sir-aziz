@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كلمة السر</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap">
+<style>
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:block;src:url(fonts/lalezar-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400;font-display:block;src:url(fonts/lalezar-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:block;src:url(fonts/tajawal-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:block;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:block;src:url(fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:500;font-display:block;src:url(fonts/tajawal-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:700;font-display:block;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Tajawal';font-style:normal;font-weight:800;font-display:block;src:url(fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>
 /* VOICE: a Saudi family game show — loud, warm, chunky, playful
    IDEA: the show's own logo — cream and yellow letters with a deep teal drop shadow, and a combination-lock dial
@@ -67,6 +75,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .key.cur .k{outline:calc(var(--u)*.45) solid var(--yel);outline-offset:calc(var(--u)*.35)}
 .key .n{font:calc(var(--u)*1.5) Tajawal;font-weight:800;opacity:.55;position:absolute;bottom:calc(var(--u)*1)}
 .dial{width:calc(var(--u)*7);height:calc(var(--u)*7)}
+.body.r1{gap:calc(var(--u)*3.2)}
+.ans1{min-width:calc(var(--u)*50);max-width:90%;padding:calc(var(--u)*1.6) calc(var(--u)*5) calc(var(--u)*.4);border-radius:calc(var(--u)*2.2);background:var(--yel);color:var(--deep);text-align:center;font:calc(var(--u)*7.5) Lalezar;line-height:1.1;position:relative}
+.ans1:not(.shown){color:rgba(4,64,64,.55)}
+.ans1.fresh{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
+.ans1 .gain{position:absolute;left:50%;bottom:calc(var(--u)*-4.6);transform:translateX(-50%);white-space:nowrap;font:calc(var(--u)*3) Lalezar;color:#fff}
+.key1{position:relative;width:calc(var(--u)*72);height:calc(var(--u)*25);border-radius:calc(var(--u)*2.6);background:var(--deep);display:grid;place-items:center;margin-top:calc(var(--u)*2)}
+.key1.on{background:var(--cream);color:var(--deep)}
+.key1.fresh{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.key1 .w1{font:calc(var(--u)*13) Lalezar;line-height:1;padding-top:calc(var(--u)*2.4);text-align:center}
+.key1 .v1{position:absolute;top:calc(var(--u)*-2.6);left:50%;transform:translateX(-50%);background:var(--yel);color:var(--deep);font:calc(var(--u)*3.6) Lalezar;padding:calc(var(--u)*.7) calc(var(--u)*2.4) calc(var(--u)*.1);border-radius:99px}
 .ans{position:relative;min-width:calc(var(--u)*46);padding:calc(var(--u)*1.4) calc(var(--u)*4) calc(var(--u)*.6);border-radius:calc(var(--u)*2);background:var(--deep);box-shadow:0 calc(var(--u)*.8) 0 #022b2b;text-align:center;font:calc(var(--u)*6.4) Lalezar;color:#6fa5a4;letter-spacing:.06em}
 .ans.shown{background:var(--yel);color:var(--deep);box-shadow:0 calc(var(--u)*.8) 0 #a87800;letter-spacing:0}
 .ans.fresh{animation:pop .7s cubic-bezier(.3,1.6,.5,1)}
@@ -573,13 +591,13 @@ function renderInto(st,R,p,first){
   if(R.phase==='intro'){
     h=`<div class="body" style="inset:calc(var(--u)*3)"><img class="hero" src="logo.png" alt="كلمة السر">${R.ep?`<div class="ep">${esc(R.ep)}</div>`:''}${R.teams[0].n?`<div class="vs"><span>${esc(R.teams[0].n)}</span><i>ضد</i><span>${esc(R.teams[1].n)}</span></div>`:''}</div>`;
   }else if(R.phase==='round'){
-    const r=R.r,pr=p.r||{},same=pr.label===r.label;
-    h=teamBar(R,p)+`<div class="body"><div class="rtitle">${r.dec?'<span class="tag">جولة حاسمة</span>':''}${r.mult>1?'<span class="tag" style="background:var(--yel);color:var(--deep);box-shadow:none">النقاط ×2</span>':''}</div>
-    <div class="keys">${r.keys.map((w,i)=>{const on=w!==null,cur=on&&i===r.rev-1&&!r.ans,dim=i<r.rev-1||(r.ans&&i!==r.rev-1);
-      const flip=on&&!first&&same&&i>=(pr.rev||0);
-      return `<div class="key ${on&&!flip?'on':''} ${cur?'cur':''} ${dim?'dim':''}" ${flip?'data-flip':''}><span class="v">${[500,400,300,200,100][i]*r.mult}</span><div class="in"><div class="f">${DIAL}<span class="n">مفتاح ${i+1}</span></div><div class="k">${esc(w||'')}</div></div></div>`}).join('')}</div>
-    <div class="ans ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}"><span class="lab">كلمة السر</span>${r.ans?esc(r.ans):'؟ ؟ ؟'}${r.ans&&r.win>=0?`<div class="gain">${esc(R.teams[r.win].n)} ${r.pts}+</div>`:''}</div></div>
-    <div class="ring tring">${ringSVG(42,9)}<b class="tnum"></b></div>`;
+    const r=R.r,pr=p.r||{},same=pr.label===r.label,ci=r.rev-1,w=ci>=0?r.keys[ci]:null;
+    const changed=!first&&(!same||pr.rev!==r.rev);
+    h=teamBar(R,p)+`<div class="body r1">
+    ${r.dec||r.mult>1?`<div class="rtitle">${r.dec?'<span class="tag">جولة حاسمة</span>':''}${r.mult>1?'<span class="tag" style="background:var(--yel);color:var(--deep);box-shadow:none">النقاط ×2</span>':''}</div>`:''}
+    <div class="ans1 ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}">${r.ans?esc(r.ans):'؟ ؟ ؟'}</div>
+    <div class="key1 ${w?'on':''} ${changed?'fresh':''}">${ci>=0?`<span class="v1">${[500,400,300,200,100][ci]*r.mult}</span>`:''}<div class="w1">${w?esc(w):''}</div></div>
+    </div>`;
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
     const ts=Math.min(94/cols,33/rows)-1;
