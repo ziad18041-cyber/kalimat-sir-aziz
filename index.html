@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .key.on .in{transform:rotateY(180deg)}
 .key .f,.key .k{position:absolute;inset:0;backface-visibility:hidden;border-radius:calc(var(--u)*1.6);display:grid;place-items:center}
 .key .f{background:var(--deep2);box-shadow:0 calc(var(--u)*.7) 0 #022b2b;border:calc(var(--u)*.25) solid rgba(245,241,230,.12)}
-.key .k{background:var(--cream);color:var(--deep);transform:rotateY(180deg);box-shadow:0 calc(var(--u)*.7) 0 var(--deep);font:calc(var(--u)*4) Lalezar;padding:calc(var(--u)*2.2) calc(var(--u)*.8) 0;text-align:center}
+.key .k{background:var(--cream);color:var(--deep);transform:rotateY(180deg);box-shadow:0 calc(var(--u)*.7) 0 var(--deep);font:calc(var(--u)*5.6) Lalezar;line-height:1.05;padding:calc(var(--u)*2.2) calc(var(--u)*.6) 0;text-align:center}
 .key .v{position:absolute;top:calc(var(--u)*-1.5);left:50%;transform:translateX(-50%);z-index:3;background:var(--yel);color:var(--deep);font:calc(var(--u)*2.1) Lalezar;padding:calc(var(--u)*.35) calc(var(--u)*1.3) 0;border-radius:99px;box-shadow:0 calc(var(--u)*.3) 0 #a87800;transition:.3s}
 .key.dim .v{background:#5e8f8e;box-shadow:0 calc(var(--u)*.3) 0 #2c5554;color:var(--deep)}
 .key.cur .k{outline:calc(var(--u)*.45) solid var(--yel);outline-offset:calc(var(--u)*.35)}
@@ -165,7 +165,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .secret b{font:34px Lalezar}
 .secret span{font-weight:800;font-size:13px}
 .klist{display:grid;gap:5px}
-.krow{display:flex;justify-content:space-between;align-items:center;background:var(--deep2);border-radius:10px;padding:7px 12px;font-weight:700;opacity:.6}
+.krow{display:flex;justify-content:space-between;align-items:center;background:var(--deep2);border-radius:10px;padding:8px 12px;font-weight:700;opacity:.6}
+.krow b{font:30px Lalezar;vertical-align:middle;margin-inline-start:4px}
+.krow .kx{font-style:normal;letter-spacing:2px;opacity:.7}
+.khb{display:block;width:100%;min-height:44px;margin:0 0 8px;border-radius:10px;background:var(--deep);font-weight:800;font-size:14px}
+.khb.on{background:var(--yel);color:var(--deep)}
 .krow.on{opacity:1;background:var(--cream);color:var(--deep)}
 .krow.nx{opacity:1;outline:2px dashed var(--yel)}
 .krow em{font-style:normal;font-weight:800;color:var(--yel)}
@@ -356,7 +360,7 @@ function route(){const h=location.hash.slice(1);if(started&&started!==h){locatio
 window.addEventListener('hashchange',route);
 
 /* ================= CONTROL ================= */
-let S,EPS,hist=[],screens={},cTab='play',confirmReset=false,editErr='',pvPrev=null,pvOn=store.get('kalima-pv',true);
+let S,EPS,hist=[],screens={},cTab='play',confirmReset=false,editErr='',pvPrev=null,pvOn=store.get('kalima-pv',true),kHide=store.get('kalima-khide',false);
 function freshState(epIdx){
   const ep=EPS[epIdx]||EPS[0];
   return {sid:myId,v:1,ep:epIdx,phase:'intro',teams:S?S.teams.map(t=>({n:t.n,s:0})):[{n:'الفريق الأول',s:0},{n:'الفريق الثاني',s:0}],
@@ -411,7 +415,7 @@ function renderC(){
   let h=`<div class="ch"><img src="logo.png" alt=""><div class="st" id="net1"></div><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
   $('ctl').classList.toggle('set',cTab==='set');
   if(cTab==='set'){$('ctl').innerHTML=h+renderSet();bindC();renderNet();return}
-  h+=`<div class="pvw"><div class="pvh"><span>اللي يشوفونه على الشاشة الحين</span><button data-a="pv">${pvOn?'إخفاء':'إظهار المعاينة'}</button></div>${pvOn?'<div class="pv"><div class="stage" id="pvStage"></div></div>':''}</div>`;
+  h+=`<div class="pvw"><div class="pvh"><span>اللي يشوفونه على الشاشة الحين</span><button data-a="pv">${pvOn?'إخفاء':'إظهار المعاينة'}</button></div><button class="khb ${kHide?'on':''}" data-a="kh">${kHide?'🔒 المفاتيح الجاية مخفية — اضغط لإظهارها':'👁 كل المفاتيح ظاهرة — اضغط لإخفاء الجاية'}</button>${pvOn?'<div class="pv"><div class="stage" id="pvStage"></div></div>':''}</div>`;
   h+=`<div class="seg">${tabs.map(([k,l])=>`<button class="${S.phase===k?'on':''}" data-a="phase" data-v="${k}">${l}</button>`).join('')}</div>`;
   h+=`<div class="card scores">${T.map((t,i)=>`<div class="ts"><div class="nm">${esc(t.n)}</div><div class="sc">${t.s}</div><div class="pm"><button class="btn" data-a="pts" data-t="${i}" data-v="-100">−100</button><button class="btn" data-a="pts" data-t="${i}" data-v="100">+100</button></div></div>`).join('')}</div>`;
   if(S.phase==='intro'){
@@ -422,7 +426,7 @@ function renderC(){
     h+=`<div class="card"><div class="chips">${ids.map(id=>`<button class="${id===S.r.id?'on':''} ${S.r.done[id]?'done':''}" data-a="round" data-v="${id}">${id[0]==='r'?(+id.slice(1)+1):'احتياط '+BK[+id.slice(1)]}</button>`).join('')}</div>`;
     if(p){
       h+=`<div class="secret"><b>${esc(p.a)}</b><span>${esc(p.label)}${p.dec?' · حاسمة':''}${mult>1?' · نقاط ×2':''}<br>الجواب لك فقط</span></div>`;
-      h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${esc(w)}</span><em>${VALS[i]*mult}</em></div>`).join('')}</div>`;
+      h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em></div>`).join('')}</div>`;
       const val=rev?VALS[rev-1]*mult:0;
       if(!S.r.shown){
         h+=`<div class="row"><button class="btn y xl" data-a="reveal" ${rev>=5?'disabled':''}>${rev>=5?'انكشفت كل المفاتيح':`اكشف مفتاح ${rev+1} (${VALS[rev]*mult})`}</button></div>`;
@@ -494,6 +498,7 @@ function bindC(){$('ctl').querySelectorAll('[data-a]').forEach(b=>b.addEventList
 function doAct(a,d){
   const T=S.teams;
   switch(a){
+  case 'kh':kHide=!kHide;store.set('kalima-khide',kHide);renderC();break;
   case 'pv':pvOn=!pvOn;store.set('kalima-pv',pvOn);pvPrev=null;renderC();break;
   case 'tab':cTab=d.v;confirmReset=false;editErr='';renderC();break;
   case 'phase':act(()=>{S.phase=d.v;S.showWin=false;if(d.v==='final'){setTimer(S.cfg.ft,false)}else if(d.v!=='round'){setTimer(0,false)}else if(!S.r.rev&&!S.r.shown){setTimer(0,false)}},d.v==='scores'||d.v==='intro'?'whoosh':'whoosh');break;
