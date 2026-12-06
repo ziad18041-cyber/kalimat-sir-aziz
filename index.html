@@ -193,6 +193,14 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .dock{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(4,64,64,.95) 30%);padding:18px 14px calc(12px + env(safe-area-inset-bottom))}
 .dock .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .err{color:#ffc0b4;font-weight:700;font-size:14px;margin-top:6px}
+@media (min-width:1000px){
+#ctl{max-width:1500px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(400px,1fr);column-gap:28px;align-items:start;padding-left:24px;padding-right:24px}
+#ctl>*{grid-column:2;min-width:0}
+#ctl>.ch{grid-column:1/-1}
+#ctl>.pvw{grid-column:1;grid-row:2/span 30;position:sticky;top:12px;margin:0;padding:0}
+#ctl.set{display:block;max-width:760px}
+.dock .in{max-width:760px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -401,6 +409,7 @@ function renderC(){
   const ep=EPS[S.ep]||EPS[0],T=S.teams;
   const tabs=[['intro','البداية'],['round','الجولات'],['final','الأخيرة'],['scores','النتيجة']];
   let h=`<div class="ch"><img src="logo.png" alt=""><div class="st" id="net1"></div><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
+  $('ctl').classList.toggle('set',cTab==='set');
   if(cTab==='set'){$('ctl').innerHTML=h+renderSet();bindC();renderNet();return}
   h+=`<div class="pvw"><div class="pvh"><span>اللي يشوفونه على الشاشة الحين</span><button data-a="pv">${pvOn?'إخفاء':'إظهار المعاينة'}</button></div>${pvOn?'<div class="pv"><div class="stage" id="pvStage"></div></div>':''}</div>`;
   h+=`<div class="seg">${tabs.map(([k,l])=>`<button class="${S.phase===k?'on':''}" data-a="phase" data-v="${k}">${l}</button>`).join('')}</div>`;
