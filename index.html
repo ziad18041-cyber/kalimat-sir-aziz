@@ -31,14 +31,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .bigbtn small{display:block;font:500 13px Tajawal;margin-top:-4px;opacity:.75}
 
 /* ---------- screen (16:9 stage) ---------- */
-#scr{position:fixed;inset:0;background:radial-gradient(120% 90% at 50% 40%,#13908f 0%,var(--teal) 45%,#0a6463 100%);overflow:hidden;--u:min(1vw,1.7778vh)}
+#scr{position:fixed;inset:0;background:var(--teal);overflow:hidden;--u:min(1vw,1.7778vh)}
 #scr .stage{position:absolute;left:50%;top:50%;width:calc(var(--u)*100);height:calc(var(--u)*56.25);transform:translate(-50%,-50%)}
 .pvw{position:sticky;top:0;z-index:6;margin:0 -14px 12px;padding:8px 14px;background:var(--teal)}
-.pv{position:relative;aspect-ratio:16/9;container-type:inline-size;border-radius:12px;overflow:hidden;background:radial-gradient(120% 90% at 50% 40%,#13908f 0%,var(--teal) 45%,#0a6463 100%);box-shadow:0 0 0 2px var(--deep),0 6px 0 var(--deep);pointer-events:none}
+.pv{position:relative;aspect-ratio:16/9;container-type:inline-size;border-radius:12px;overflow:hidden;background:var(--teal);box-shadow:0 0 0 2px var(--deep),0 6px 0 var(--deep);pointer-events:none}
 .pv .stage{position:absolute;inset:0;--u:1cqw}
 .pvh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;margin-bottom:6px}
 .pvh button{min-height:36px;padding:0 12px;border-radius:10px;background:var(--deep);font-weight:800;font-size:13px}
-#scr .rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.035) 0 6deg,transparent 6deg 12deg);animation:spin 120s linear infinite;pointer-events:none}
+#scr .rays{display:none!important;position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.035) 0 6deg,transparent 6deg 12deg);animation:spin 120s linear infinite;pointer-events:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 .bar{position:absolute;inset:calc(var(--u)*1.6) calc(var(--u)*2) auto;height:calc(var(--u)*7.5);display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*2)}
 .team{display:flex;align-items:center;gap:calc(var(--u)*1);background:var(--deep);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*.6) calc(var(--u)*.7) calc(var(--u)*.6) calc(var(--u)*1.6);box-shadow:0 calc(var(--u)*.5) 0 #022b2b;min-width:calc(var(--u)*26)}
