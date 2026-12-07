@@ -674,7 +674,7 @@ function renderInto(st,R,p,first){
     const ts=Math.min(94/cols,33/rows)-1;
     const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}">${x.st===1&&x.w?`<span class="fw">${esc(x.w)}</span>`:`<span class="fl">${esc(x.l)}</span>`}</div>`});
     h=`<div class="fz" style="--ts:calc(var(--u)*${ts.toFixed(2)})"><div class="fts" style="grid-template-columns:repeat(${cols},var(--ts))">${tiles.join('')}</div>
-    <div class="frow"><div class="fbig tring"><b class="tnum"></b></div><div class="fbig fpts ${f.dbl?'dbl':''}"><small>${f.dbl?'كاملة! النقاط دبل':'النقاط'}</small><b>${f.pts||0}</b></div></div></div>`;
+    <div class="frow"><div class="fbig tring"><b class="tnum"></b></div><div class="fbig fpts ${f.dbl?'dbl':''}">${f.dbl?'<small>كاملة! دبل</small>':''}<b>${f.pts||0}</b></div></div></div>`;
   }else{
     const T=R.teams,lead=T[0].s===T[1].s?-1:(T[0].s>T[1].s?0:1);
     h=`<div class="body" style="inset:calc(var(--u)*3);gap:calc(var(--u)*5)"><img src="logo-aziz.png" alt="" style="height:calc(var(--u)*13)"><div class="board">${T.map((t,i)=>`<div class="col ${R.showWin&&lead===i?'win':''}">${R.showWin&&lead===i?'<span class="crown">الفائز</span>':''}<div class="nm">${esc(t.n)}</div><div class="sc">${t.s}</div></div>`).join('')}</div>${R.showWin&&lead<0?'<div class="ep">تعادل!</div>':''}</div>`;
