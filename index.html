@@ -161,6 +161,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #gvr{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:var(--deep)}
 #gvr .l{font:clamp(28px,8vw,80px) Lalezar;color:var(--yel)}
 #gvr .w{font:clamp(64px,18vw,220px) Lalezar;color:var(--cream)}
+#gvrIn{width:min(1100px,100%)}
+#gvr .gt{font:clamp(26px,5vw,52px) Lalezar;color:var(--yel);margin-bottom:14px}
+#gvr .gg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#gvr .gc{background:var(--deep2);border-radius:14px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#gvr .gc b{font:clamp(26px,5vw,56px) Lalezar;color:var(--yel);line-height:1.1}
+#gvr .gc span{font:clamp(18px,3.4vw,40px) Lalezar;color:var(--cream);line-height:1.15;overflow-wrap:anywhere}
+#gvr .gc.ok{background:var(--yel)}#gvr .gc.ok b,#gvr .gc.ok span{color:var(--deep)}
+#gvr .gc.cur{outline:4px solid var(--cream)}
+@media (max-width:600px){#gvr .gg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #gvr .s{font:700 18px Tajawal;opacity:.7}
 
 /* ---------- control (phone) ---------- */
@@ -219,6 +228,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .tmr .btn{flex:1}
 .fsets button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;line-height:1.2}
 .fsets button small{font-size:11px;opacity:.75;font-weight:700}
+.gvb{display:flex;gap:6px;justify-content:flex-start;margin:-2px 0 6px}
+.gvb button{min-height:36px;padding:0 12px;border-radius:99px;background:var(--deep2);font-weight:800;font-size:13px;border:2px solid rgba(245,241,230,.25)}
+.gvb button.on{background:var(--cream);color:var(--deep);border-color:var(--cream)}
 .fedit{display:grid;grid-template-columns:64px 1fr;gap:6px;margin-top:12px}
 .fedit input{min-height:46px;border-radius:10px;border:0;padding:0 12px;font:22px Lalezar;background:var(--cream);color:var(--deep)}
 .fedit input.fl{text-align:center;background:var(--yel)}
@@ -262,7 +274,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
     <p>افتح هذا الرابط على اللابتوب واختر «شاشة العرض»، وعلى جوالك اختر «لوحة التحكم».</p>
     <button class="bigbtn y" data-go="screen">شاشة العرض<small>للابتوب أو الشاشة الكبيرة</small></button>
     <button class="bigbtn" data-go="control">لوحة التحكم<small>لجوال المقدّم</small></button>
-    <button class="bigbtn" data-go="giver">شاشة المُلمِّح<small>تعرض كلمة الجولة الأخيرة فقط</small></button>
+    <button class="bigbtn" data-go="giver">شاشة المُلمِّح<small>للي يشرح: كلمات الجولة الأخيرة</small></button>
   </div>
 </div>
 
@@ -434,7 +446,7 @@ function pack(){
   return {sid:S.sid,v:S.v,at:S.at||0,phase:S.phase,ep:(EPS[S.ep]||EPS[0]).name,teams:S.teams,showWin:S.showWin,
    r:{label:p.label,dec:p.dec,keys:p.k.map((w,i)=>i<S.r.rev?w:null),rev:S.r.rev,ans:S.r.shown?p.a:null,win:S.r.win,pts:S.r.pts,mult:p.dec&&S.cfg.dbl?2:1},
    t:{run:S.t.run,rem:tRem(),dur:S.t.dur},
-   f:{team:S.f.team,cur:S.f.cur,over:S.f.over,pts:S.f.pts||0,dbl:fAll()&&!S.f.to,items:fi.map(x=>({l:x.l,st:x.st,w:x.st===1?(x.ub?x.b:x.w):null})),gw:cur?(cur.ub?cur.b:cur.w):'',gl:cur?cur.l:''},
+   f:{team:S.f.team,cur:S.f.cur,over:S.f.over,gv:S.f.gv>=0?S.f.gv:-1,gws:S.f.gv>=0?S.f.items.map(x=>x.ub?x.b:x.w):null,pts:S.f.pts||0,dbl:fAll()&&!S.f.to,items:fi.map(x=>({l:x.l,st:x.st,w:x.st===1?(x.ub?x.b:x.w):null})),gw:cur?(cur.ub?cur.b:cur.w):'',gl:cur?cur.l:''},
    fx:S.fx};
 }
 function broadcast(){send('state',pack())}
@@ -511,7 +523,7 @@ function renderC(){applyZoom();
     h+=`</div>`;
   }else if(S.phase==='final'){
     const it=S.f.items,ok=it.filter(x=>x.st===1).length;
-    h+=`<div class="card"><h3>الجولة الأخيرة · ${ok} من ${it.length} · ${S.f.pts||0} نقطة${fAll()&&!S.f.to?' (دبل)':''}</h3><div class="chips">${T.map((t,i)=>`<button class="${S.f.team===i?'on':''}" data-a="fteam" data-v="${i}">يلعب: ${esc(t.n)}</button>`).join('')}</div>`;
+    h+=`<div class="card"><h3>الجولة الأخيرة · ${ok} من ${it.length} · ${S.f.pts||0} نقطة${fAll()&&!S.f.to?' (دبل)':''}</h3><div class="gvb">${['المتسابق الأول','المتسابق الثاني'].map((l,i)=>`<button class="${S.f.gv===i?'on':''}" data-a="fgv" data-v="${i}">${S.f.gv===i?'👁 ':''}${l}</button>`).join('')}</div><p class="note" style="margin:0 0 8px">${S.f.gv>=0?'الكلمات ظاهرة الحين في «شاشة المُلمِّح». اضغط مرة ثانية تخفيها.':'اضغط على المتسابق تطلع كلماته في «شاشة المُلمِّح» للي يشرح.'}</p><div class="chips">${T.map((t,i)=>`<button class="${S.f.team===i?'on':''}" data-a="fteam" data-v="${i}">يلعب: ${esc(t.n)}</button>`).join('')}</div>`;
     h+=timerRow(S.cfg.ft,true);
     if(fEdit){
       h+=`<div class="fedit">${it.map((x,i)=>`<input id="fL${i}" class="fl" type="text" maxlength="3" value="${esc(x.l)}" aria-label="الحرف ${i+1}"><input id="fW${i}" type="text" value="${esc(x.w)}" aria-label="الكلمة ${i+1}">`).join('')}</div>${fErr?`<p class="note" style="color:#ffb4a8">${fErr}</p>`:''}<div class="row r2"><button class="btn g" data-a="fsave">حفظ ✓</button><button class="btn" data-a="fedit">إلغاء</button></div>`;
@@ -577,6 +589,7 @@ function doAct(a,d){
   case 'zoom':cZoom=Math.max(.6,Math.min(1.8,Math.round((cZoom+(+d.v)*.1)*10)/10));store.set('kalima-zoom',cZoom);applyZoom();renderC();break;
   case 'fset':{const g=fGroups()[+d.v];if(!g)break;act(()=>{S.f.set=+d.v;S.f.items=g.map(x=>({l:x[0],w:x[1],b:x[2],st:0,ub:false}));S.f.to=false;fScore();S.f.cur=0;S.f.over=false;setTimer(S.cfg.ft,false)},'whoosh');break}
   case 'home':location.hash='';break;
+  case 'fgv':act(()=>{S.f.gv=S.f.gv===+d.v?-1:+d.v},'');break;
   case 'fedit':fEdit=!fEdit;fErr='';renderC();break;
   case 'fsave':{const rows=S.f.items.map((x,i)=>[($('fL'+i).value||'').trim(),($('fW'+i).value||'').trim()]);
     if(rows.some(r=>!r[0]||!r[1])){fErr='لازم تكتب الحرف والكلمة في كل الخانات';renderC();break}
@@ -704,7 +717,12 @@ function loop(){
 function initGiver(){
   $('gvr').classList.remove('hide');
   let G=null,gs='',gv=-1,ga=0;
-  const draw=()=>{const f=G&&G.f;$('gvrIn').innerHTML=!G?'<div class="s">بانتظار لوحة التحكم…</div>':G.phase!=='final'?'<div class="s">هذه الشاشة تعرض كلمة الجولة الأخيرة فقط.<br>بانتظار الجولة الأخيرة…</div>':f.over?`<div class="l">انتهت الجولة</div><div class="w">${f.items.filter(x=>x.st===1).length} / ${f.items.length}</div>`:`<div class="l">حرف ${esc(f.gl)}</div><div class="w">${esc(f.gw)}</div><div class="s">${esc(G.teams[f.team]?G.teams[f.team].n:'')}</div>`};
+  const draw=()=>{const f=G&&G.f;let h;
+    if(!G)h='<div class="s">بانتظار لوحة التحكم…</div>';
+    else if(G.phase!=='final')h='<div class="s">هنا تطلع كلمات الجولة الأخيرة للي يشرح.<br>بانتظار الجولة الأخيرة…</div>';
+    else if(!(f.gv>=0)||!Array.isArray(f.gws))h='<div class="l">الكلمات مخفية</div><div class="s">بانتظار المقدّم يختار المتسابق</div>';
+    else h=`<div class="gt">${f.gv===0?'المتسابق الأول':'المتسابق الثاني'}</div><div class="gg">${f.items.map((x,i)=>`<div class="gc ${x.st===1?'ok':''} ${i===f.cur&&x.st!==1&&!f.over?'cur':''}"><b>${esc(x.l)}</b><span>${esc(f.gws[i]||'')}</span></div>`).join('')}</div>`;
+    $('gvrIn').innerHTML=h};
   listen('state',m=>{if(!m||!m.f||!Array.isArray(m.teams))return;if(gv>=0&&(m.sid===gs?m.v<=gv:(m.at||0)<=ga))return;gs=m.sid;gv=m.v;ga=Math.max(ga,m.at||0);G=m;draw()});
   startRoom(()=>{});
   const ping=()=>send('ping',{id:myId,role:'giver'});ping();setInterval(ping,3000);
