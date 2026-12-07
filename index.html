@@ -306,7 +306,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 {
 /* ================= data ================= */
 const VALS=[500,400,300,200,100];
-const BUILD='7 ديسمبر 7:56م';
+const BUILD='7 ديسمبر 8:05م';
 const DATA_VER='51r-2';
 const DEFAULT_EPS=[
 {name:'كلمة السر',
@@ -520,20 +520,20 @@ function renderC(){applyZoom();
       }else{
         h+=timerRow(S.cfg.rt);
         h+=`<div class="secret"><b>${esc(p.a)}</b><span>${esc(p.label)}${p.dec?' · حاسمة':''}${mult>1?' · نقاط ×2':''}<br>الجواب لك فقط</span></div>`;
-        h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em>${i<rev&&i<5?`<span class="kas">${T.map((t,ti)=>`<button class="${(S.r.kw||[])[i]===ti&&i<rev?'on':''}" data-a="kassign" data-v="${i}" data-t="${ti}">${esc(t.n)}</button>`).join('')}</span>`:''}</div>`).join('')}</div>`;
+        h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em>${false?`<span class="kas">${T.map((t,ti)=>`<button class="${(S.r.kw||[])[i]===ti&&i<rev?'on':''}" data-a="kassign" data-v="${i}" data-t="${ti}">${esc(t.n)}</button>`).join('')}</span>`:''}</div>`).join('')}</div>`;
         h+=`<div class="row"><button class="btn" data-a="kedit">✏️ عدّل الجواب والمفاتيح</button></div>`;
       }
       const val=rev?VALS[rev-1]*mult:0;
       if(!S.r.shown){
         if(rev<5)h+=`<div class="gsend"><div class="gs-t">مفتاح ${rev+1} (${esc(p.k[rev])}): ${rGiver()<0?'مخفي عن الفريقين':'<b>ظاهر الحين عند الفريقين</b>'}</div><div class="row r2"><button class="btn ${rGiver()<0?'y':'c'}" data-a="rgsend" data-v="2" ${rGiver()<0?'':'disabled'}>أظهره للفريقين</button><button class="btn" data-a="rgsend" data-v="-1" ${rGiver()<0?'disabled':''}>إخفاء</button></div></div>`;
         if(rev<5){
-          h+=`<div class="lbl">مفتاح ${rev+1} (${esc(p.k[rev])}) · مين جاوبه؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn g xl" data-a="kwin" data-t="${i}">✓ ${esc(t.n)} +${VALS[rev]*mult}</button>`).join('')}</div>`;
+          h+=`<div class="lbl">مفتاح ${rev+1} (${esc(p.k[rev])}) · مين جاوبه؟ <small style="opacity:.7">(بدون نقاط، يكشفه بس)</small></div><div class="row r2">${T.map((t,i)=>`<button class="btn g xl" data-a="kwin" data-t="${i}">✓ ${esc(t.n)}</button>`).join('')}</div>`;
           h+=`<div class="row"><button class="btn y" data-a="reveal">اكشف مفتاح ${rev+1} بدون نقاط</button></div>`;
         }else h+=`<div class="row"><button class="btn y" disabled>انكشفت كل المفاتيح</button></div>`;
-        h+=`<div class="lbl">كلمة السر (${esc(p.a)}) · مين حلّها؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn c" data-a="win" data-t="${i}">✓ ${esc(t.n)}</button>`).join('')}</div>`;
+        h+=`<div class="lbl">كلمة السر (${esc(p.a)}) · مين حلّها؟ ${rev?`<small style="opacity:.7">قيمتها الحين ${val}</small>`:'<small style="opacity:.7">اكشف أول تلميحة</small>'}</div><div class="row r2">${T.map((t,i)=>`<button class="btn c" data-a="win" data-t="${i}" ${rev?'':'disabled'}>✓ ${esc(t.n)}${rev?' +'+val:''}</button>`).join('')}</div>`;
         h+=`<div class="row"><button class="btn c" data-a="showans">اكشف الجواب</button></div>`;
       }else{
-        h+=`<p class="note">${S.r.win>=0?`حلّها ${esc(T[S.r.win].n)} (بدون نقاط).`:'انكشف الجواب.'}</p>`;
+        h+=`<p class="note">${S.r.win>=0?`حلّها ${esc(T[S.r.win].n)} وأخذ ${S.r.pts} نقطة.`:'انكشف الجواب بدون نقاط.'}</p>`;
         h+=`<div class="row"><button class="btn y xl" data-a="next">${nextId()?'الجولة التالية':'انتقل للجولة الأخيرة'}</button></div>`;
       }
       h+=`<p class="note">كشف أي مفتاح يشغّل عدّاد ${S.cfg.rt} ثانية تلقائيًا (تغيّره من الإعداد، و0 يلغيه).</p>`;
@@ -637,9 +637,9 @@ function doAct(a,d){
     act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[i]*m;S.r.kw=S.r.kw||[];S.r.kpt=S.r.kpt||[0,0];const old=S.r.kw[i];
       if(old===0||old===1){T[old].s-=v;S.r.kpt[old]-=v}
       if(old===t){S.r.kw[i]=-1}else{T[t].s+=v;S.r.kpt[t]+=v;S.r.kw[i]=t}},old_fx(i,t));break}
-  case 'kwin':if(S.r.rev<5)act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev]*m,t=+d.t;T[t].s+=v;S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=t;S.r.kp=(S.r.kp||0);S.r.kpt=S.r.kpt||[0,0];S.r.kpt[t]+=v;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'correct');break;
+  case 'kwin':if(S.r.rev<5)act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev]*m,t=+d.t;S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=t;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'correct');break;
   case 'reveal':if(S.r.rev<5)act(()=>{S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=-1;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'reveal');break;
-  case 'win':act(()=>{const v=0;S.r.win=+d.t;S.r.pts=v;S.r.shown=true;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'correct');break;
+  case 'win':if(!S.r.rev)break;act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev-1]*m;T[+d.t].s+=v;S.r.win=+d.t;S.r.pts=v;S.r.shown=true;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'correct');break;
   case 'wrong':act(()=>{},'wrong');break;
   case 'showans':act(()=>{S.r.shown=true;S.r.win=-1;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'answer');break;
   case 'next':{const n=nextId();act(()=>{if(n)loadRound(n);else{S.phase='final';setTimer(S.cfg.ft,false)}},'whoosh');break}
@@ -711,7 +711,7 @@ function renderInto(st,R,p,first){
     h=teamBar(R,p)+`<div class="body r1">
     ${r.dec||r.mult>1?`<div class="rtitle">${r.dec?'<span class="tag">جولة حاسمة</span>':''}${r.mult>1?'<span class="tag" style="background:var(--yel);color:var(--deep);box-shadow:none">النقاط ×2</span>':''}</div>`:''}
     <div class="ans1 ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}">${r.ans?esc(r.ans):'؟ ؟ ؟'}</div>
-    <div class="key1 ${w?'on':''} ${changed?'fresh':''}"><span class="v1 ${w?'':'off'}">${[500,400,300,200,100][Math.max(ci,0)]*r.mult}</span><div class="w1">${w?esc(w):''}</div>${w&&r.kw&&r.kw[ci]>=0&&R.teams[r.kw[ci]]?`<div class="kt1">${esc(R.teams[r.kw[ci]].n)} +${[500,400,300,200,100][ci]*r.mult}</div>`:''}</div>
+    <div class="key1 ${w?'on':''} ${changed?'fresh':''}"><span class="v1 ${w?'':'off'}">${[500,400,300,200,100][Math.max(ci,0)]*r.mult}</span><div class="w1">${w?esc(w):''}</div>${w&&r.kw&&r.kw[ci]>=0&&R.teams[r.kw[ci]]?`<div class="kt1">${esc(R.teams[r.kw[ci]].n)}</div>`:''}</div>
     </div>`;
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
