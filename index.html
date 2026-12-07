@@ -528,10 +528,10 @@ function renderC(){applyZoom();
           h+=`<div class="lbl">مفتاح ${rev+1} (${esc(p.k[rev])}) · مين جاوبه؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn g xl" data-a="kwin" data-t="${i}">✓ ${esc(t.n)} +${VALS[rev]*mult}</button>`).join('')}</div>`;
           h+=`<div class="row"><button class="btn y" data-a="reveal">اكشف مفتاح ${rev+1} بدون نقاط</button></div>`;
         }else h+=`<div class="row"><button class="btn y" disabled>انكشفت كل المفاتيح</button></div>`;
-        h+=`<div class="lbl">كلمة السر (${esc(p.a)}) · مين حلّها؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn c" data-a="win" data-t="${i}" ${rev?'':'disabled'}>✓ ${esc(t.n)}${rev?' +'+val:''}</button>`).join('')}</div>`;
+        h+=`<div class="lbl">كلمة السر (${esc(p.a)}) · مين حلّها؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn c" data-a="win" data-t="${i}">✓ ${esc(t.n)}</button>`).join('')}</div>`;
         h+=`<div class="row r2"><button class="btn r" data-a="wrong">خطأ ✗</button><button class="btn c" data-a="showans">اكشف الجواب بدون نقاط</button></div>`;
       }else{
-        h+=`<p class="note">${S.r.win>=0?`انحسبت ${S.r.pts} نقطة لـ${esc(T[S.r.win].n)}.`:'انكشف الجواب بدون نقاط.'}</p>`;
+        h+=`<p class="note">${S.r.win>=0?`حلّها ${esc(T[S.r.win].n)} (بدون نقاط).`:'انكشف الجواب.'}</p>`;
         h+=`<div class="row"><button class="btn y xl" data-a="next">${nextId()?'الجولة التالية':'انتقل للجولة الأخيرة'}</button></div>`;
       }
       h+=`<p class="note">كشف أي مفتاح يشغّل عدّاد ${S.cfg.rt} ثانية تلقائيًا (تغيّره من الإعداد، و0 يلغيه).</p>`;
@@ -637,7 +637,7 @@ function doAct(a,d){
       if(old===t){S.r.kw[i]=-1}else{T[t].s+=v;S.r.kpt[t]+=v;S.r.kw[i]=t}},old_fx(i,t));break}
   case 'kwin':if(S.r.rev<5)act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev]*m,t=+d.t;T[t].s+=v;S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=t;S.r.kp=(S.r.kp||0);S.r.kpt=S.r.kpt||[0,0];S.r.kpt[t]+=v;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'correct');break;
   case 'reveal':if(S.r.rev<5)act(()=>{S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=-1;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'reveal');break;
-  case 'win':act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev-1]*m;T[+d.t].s+=v;S.r.win=+d.t;S.r.pts=v;S.r.shown=true;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'correct');break;
+  case 'win':act(()=>{const v=0;S.r.win=+d.t;S.r.pts=v;S.r.shown=true;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'correct');break;
   case 'wrong':act(()=>{},'wrong');break;
   case 'showans':act(()=>{S.r.shown=true;S.r.win=-1;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'answer');break;
   case 'next':{const n=nextId();act(()=>{if(n)loadRound(n);else{S.phase='final';setTimer(S.cfg.ft,false)}},'whoosh');break}
