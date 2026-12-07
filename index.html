@@ -154,6 +154,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #unlock{position:absolute;inset:0;z-index:20;background:rgba(4,64,64,.88);display:grid;place-items:center;text-align:center}
 #unlock .bigbtn{width:auto;padding:0 40px;display:inline-block}
 #unlock p{opacity:.85;margin-top:8px}
+#homeS{position:absolute;top:8px;left:10px;z-index:6;background:transparent;color:var(--cream);font:700 12px Tajawal;opacity:.18;padding:6px 10px;border-radius:8px}#homeS:hover,#homeS:focus-visible{opacity:.9;background:var(--deep)}
 #net{position:absolute;bottom:8px;right:12px;font:600 12px Tajawal;opacity:.45;z-index:5}
 
 /* ---------- giver ---------- */
@@ -218,6 +219,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .tmr .btn{flex:1}
 .fsets button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;line-height:1.2}
 .fsets button small{font-size:11px;opacity:.75;font-weight:700}
+.fedit{display:grid;grid-template-columns:64px 1fr;gap:6px;margin-top:12px}
+.fedit input{min-height:46px;border-radius:10px;border:0;padding:0 12px;font:22px Lalezar;background:var(--cream);color:var(--deep)}
+.fedit input.fl{text-align:center;background:var(--yel)}
 .fpad{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
 .fpad button{min-height:78px;border-radius:12px;background:var(--deep2);font:34px Lalezar;padding-top:6px;line-height:1}
 .fpad button small{display:block;font:700 11px Tajawal;opacity:.75;margin-top:2px}
@@ -238,8 +242,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 .dock{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(4,64,64,.95) 30%);padding:18px 14px calc(12px + env(safe-area-inset-bottom))}
 .dock .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .err{color:#ffc0b4;font-weight:700;font-size:14px;margin-top:6px}
-@media (min-width:1000px){
-#ctl{max-width:1500px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(400px,1fr);column-gap:28px;align-items:start;padding-left:24px;padding-right:24px}
+@media (min-width:1000px),(orientation:landscape) and (min-width:640px){
+#ctl{max-width:1500px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(340px,1fr);column-gap:28px;align-items:start;padding-left:24px;padding-right:24px}
 #ctl>*{grid-column:2;min-width:0}
 #ctl>.ch{grid-column:1/-1}
 #ctl>.pvw{grid-column:1;grid-row:2/span 30;position:sticky;top:12px;margin:0;padding:0}
@@ -266,7 +270,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
   <div class="rays"></div>
   <div class="stage" id="stage"></div>
   <div id="unlock"><div><button class="bigbtn y" id="unlockBtn">ابدأ العرض</button><p>يفعّل الصوت وملء الشاشة · زر F يبدّل ملء الشاشة</p></div></div>
-  <div id="net"></div>
+  <div id="net"></div><button id="homeS" type="button">الرئيسية</button>
 </div>
 
 <div id="gvr" class="hide"><div id="gvrIn"></div></div>
@@ -291,7 +295,9 @@ const EXTRA_FINALS=[
 [['ض','ضرس','ضبع'],['ط','طاووس','طائرة'],['ظ','ظبي','ظهر'],['ع','عقرب','علم'],['غ','غراب','غسالة'],['ف','فراولة','فنجان'],['ق','قطة','قلم'],['ك','كرسي','كعك'],['ل','ليمون','لعبة'],['م','موز','مفتاح']],
 [['ع','عسل','عين'],['غ','غواصة','غترة'],['ف','فأر','فيل'],['ق','قمر','قارب'],['ك','كمثرى','كتاب'],['ل','لحم','لؤلؤ'],['م','مطر','ملعقة'],['ن','نمر','نخلة'],['ه','هدهد','هاتف'],['و','وردة','وسادة']]
 ];
-const fGroups=()=>[(EPS[S.ep]||EPS[0]).final].concat(EXTRA_FINALS);
+let FOV=null,fEdit=false,fErr='';
+const fov=()=>FOV||(FOV=store.get('kalima-fov',{}));
+const fGroups=()=>[(EPS[S.ep]||EPS[0]).final].concat(EXTRA_FINALS.map((g,i)=>fov()[i+1]||g));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -469,7 +475,7 @@ function applyZoom(){document.documentElement.style.setProperty('--cz',cZoom)}
 function renderC(){applyZoom();
   const ep=EPS[S.ep]||EPS[0],T=S.teams;
   const tabs=[['intro','البداية'],['round','الجولات'],['final','الأخيرة'],['scores','النتيجة']];
-  let h=`<div class="ch"><img src="logo-aziz.png" alt=""><div class="st" id="net1"></div><div class="zm"><button data-a="zoom" data-v="-1">−</button><span>${Math.round(cZoom*100)}%</span><button data-a="zoom" data-v="1">+</button></div><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
+  let h=`<div class="ch"><img src="logo-aziz.png" alt=""><div class="st" id="net1"></div><div class="zm"><button data-a="zoom" data-v="-1">−</button><span>${Math.round(cZoom*100)}%</span><button data-a="zoom" data-v="1">+</button></div><button class="btn" data-a="home">الرئيسية</button><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
   $('ctl').classList.toggle('set',cTab==='set');
   if(cTab==='set'){$('ctl').innerHTML=h+renderSet();bindC();renderNet();return}
   h+=`<div class="pvw"><div class="pvh"><span>اللي يشوفونه على الشاشة الحين</span><button data-a="pv">${pvOn?'إخفاء':'إظهار المعاينة'}</button></div><button class="khb ${kHide?'on':''}" data-a="kh">${kHide?'🔒 المفاتيح الجاية مخفية — اضغط لإظهارها':'👁 كل المفاتيح ظاهرة — اضغط لإخفاء الجاية'}</button>${pvOn?'<div class="pv"><div class="stage" id="pvStage"></div></div>':''}</div>`;
@@ -507,7 +513,10 @@ function renderC(){applyZoom();
     const it=S.f.items,ok=it.filter(x=>x.st===1).length;
     h+=`<div class="card"><h3>الجولة الأخيرة · ${ok} من ${it.length} · ${S.f.pts||0} نقطة${fAll()&&!S.f.to?' (دبل)':''}</h3><div class="chips">${T.map((t,i)=>`<button class="${S.f.team===i?'on':''}" data-a="fteam" data-v="${i}">يلعب: ${esc(t.n)}</button>`).join('')}</div>`;
     h+=timerRow(S.cfg.ft,true);
-    h+=`<div class="fpad">${it.map((x,i)=>`<button class="${x.st===1?'ok':''}" data-a="ftog" data-v="${i}">${esc(x.l)}<small>${esc(x.w)}</small></button>`).join('')}</div>`;
+    if(fEdit){
+      h+=`<div class="fedit">${it.map((x,i)=>`<input id="fL${i}" class="fl" type="text" maxlength="3" value="${esc(x.l)}" aria-label="الحرف ${i+1}"><input id="fW${i}" type="text" value="${esc(x.w)}" aria-label="الكلمة ${i+1}">`).join('')}</div>${fErr?`<p class="note" style="color:#ffb4a8">${fErr}</p>`:''}<div class="row r2"><button class="btn g" data-a="fsave">حفظ ✓</button><button class="btn" data-a="fedit">إلغاء</button></div>`;
+    }else h+=`<div class="row"><button class="btn" data-a="fedit">✏️ عدّل الحروف والكلمات</button></div>`;
+    if(!fEdit)h+=`<div class="fpad">${it.map((x,i)=>`<button class="${x.st===1?'ok':''}" data-a="ftog" data-v="${i}">${esc(x.l)}<small>${esc(x.w)}</small></button>`).join('')}</div>`;
     h+=`<p class="note">اضغط الحرف اللي جاوبوا عليه صح ويتلوّن على الشاشة. لو ضغطت غلط اضغطه مرة ثانية يرجع. كل حرف 100 نقطة، ولو جابوا الحروف كلها قبل ما يخلص الوقت تصير النقاط دبل (العشرة = 2000).</p><h3 style="margin-top:14px">احتياط — بدّل الحروف بمجموعة ثانية</h3><div class="chips fsets">${fGroups().map((g,i)=>`<button class="${(S.f.set||0)===i?'on':''}" data-a="fset" data-v="${i}">المجموعة ${i+1}<small>${g.map(x=>x[0]).join(' ')}</small></button>`).join('')}</div><div class="row"><button class="btn" data-a="freset">إعادة الجولة الأخيرة</button></div></div>`;
   }else{
     const lead=T[0].s===T[1].s?-1:(T[0].s>T[1].s?0:1);
@@ -567,6 +576,13 @@ function doAct(a,d){
   switch(a){
   case 'zoom':cZoom=Math.max(.6,Math.min(1.8,Math.round((cZoom+(+d.v)*.1)*10)/10));store.set('kalima-zoom',cZoom);applyZoom();renderC();break;
   case 'fset':{const g=fGroups()[+d.v];if(!g)break;act(()=>{S.f.set=+d.v;S.f.items=g.map(x=>({l:x[0],w:x[1],b:x[2],st:0,ub:false}));S.f.to=false;fScore();S.f.cur=0;S.f.over=false;setTimer(S.cfg.ft,false)},'whoosh');break}
+  case 'home':location.hash='';break;
+  case 'fedit':fEdit=!fEdit;fErr='';renderC();break;
+  case 'fsave':{const rows=S.f.items.map((x,i)=>[($('fL'+i).value||'').trim(),($('fW'+i).value||'').trim()]);
+    if(rows.some(r=>!r[0]||!r[1])){fErr='لازم تكتب الحرف والكلمة في كل الخانات';renderC();break}
+    const set=S.f.set||0,data=rows.map((r,i)=>[r[0],r[1],r[1]]);
+    if(set===0){EPS[S.ep].final=data;store.set('kalima-eps',EPS)}else{fov()[set]=data;store.set('kalima-fov',FOV)}
+    fEdit=false;fErr='';act(()=>{S.f.items.forEach((x,i)=>{x.l=rows[i][0];x.w=rows[i][1];x.b=rows[i][1];x.ub=false})},'');break}
   case 'kedit':kEdit=!kEdit;kErr='';renderC();break;
   case 'ksave':{const id=S.r.id,ep=EPS[S.ep];const arr=id[0]==='r'?ep.rounds:ep.backups,i=+id.slice(1),row=arr[i];if(!row)break;
     const A=$('kA').value.trim(),K=[0,1,2,3,4].map(j=>$('kK'+j).value.trim());
@@ -613,6 +629,7 @@ function initScreen(){
   $('scr').classList.remove('hide');
   $('unlockBtn').addEventListener('click',()=>{ac();FX.whoosh();$('unlock').classList.add('hide');try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}});
   document.addEventListener('keydown',e=>{if(e.key==='f'||e.key==='F'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(er){}}});
+  $('homeS').addEventListener('click',()=>{location.hash=''});
   listen('state',onState);
   startRoom(netS);
   const ping=()=>send('ping',{id:myId,role:'screen'});ping();setInterval(ping,3000);
@@ -694,6 +711,7 @@ function initGiver(){
   draw();
 }
 
+try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 route();
 }
 </script>
