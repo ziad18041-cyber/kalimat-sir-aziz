@@ -529,7 +529,7 @@ function renderC(){applyZoom();
           h+=`<div class="row"><button class="btn y" data-a="reveal">اكشف مفتاح ${rev+1} بدون نقاط</button></div>`;
         }else h+=`<div class="row"><button class="btn y" disabled>انكشفت كل المفاتيح</button></div>`;
         h+=`<div class="lbl">كلمة السر (${esc(p.a)}) · مين حلّها؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn c" data-a="win" data-t="${i}">✓ ${esc(t.n)}</button>`).join('')}</div>`;
-        h+=`<div class="row r2"><button class="btn r" data-a="wrong">خطأ ✗</button><button class="btn c" data-a="showans">اكشف الجواب بدون نقاط</button></div>`;
+        h+=`<div class="row"><button class="btn c" data-a="showans">اكشف الجواب</button></div>`;
       }else{
         h+=`<p class="note">${S.r.win>=0?`حلّها ${esc(T[S.r.win].n)} (بدون نقاط).`:'انكشف الجواب.'}</p>`;
         h+=`<div class="row"><button class="btn y xl" data-a="next">${nextId()?'الجولة التالية':'انتقل للجولة الأخيرة'}</button></div>`;
