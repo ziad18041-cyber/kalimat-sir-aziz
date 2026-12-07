@@ -517,7 +517,7 @@ function renderC(){applyZoom();
       }
       const val=rev?VALS[rev-1]*mult:0;
       if(!S.r.shown){
-        if(rev<5)h+=`<div class="gsend"><div class="gs-t">مفتاح ${rev+1} (${esc(p.k[rev])}): ${rGiver()<0?'ما وصل لأحد للحين':'ظاهر الحين عند <b>'+esc(T[rGiver()].n)+'</b>'}</div><div class="row r3">${T.map((t,i)=>`<button class="btn ${rGiver()===i?'c':''}" data-a="rgsend" data-v="${i}">أرسله لـ${esc(t.n)}</button>`).join('')}<button class="btn" data-a="rgsend" data-v="-1" ${rGiver()<0?'disabled':''}>إخفاء</button></div></div>`;
+        if(rev<5)h+=`<div class="gsend"><div class="gs-t">مفتاح ${rev+1} (${esc(p.k[rev])}): ${rGiver()<0?'مخفي عن الفريقين':'<b>ظاهر الحين عند الفريقين</b>'}</div><div class="row r2"><button class="btn ${rGiver()<0?'y':'c'}" data-a="rgsend" data-v="2" ${rGiver()<0?'':'disabled'}>أظهره للفريقين</button><button class="btn" data-a="rgsend" data-v="-1" ${rGiver()<0?'disabled':''}>إخفاء</button></div></div>`;
         h+=`<div class="row"><button class="btn y xl" data-a="reveal" ${rev>=5?'disabled':''}>${rev>=5?'انكشفت كل المفاتيح':`اكشف مفتاح ${rev+1} (${VALS[rev]*mult})`}</button></div>`;
         h+=`<div class="row r2">${T.map((t,i)=>`<button class="btn g xl" data-a="win" data-t="${i}" ${rev?'':'disabled'}>صح ✓ ${esc(t.n)}${rev?' +'+val:''}</button>`).join('')}</div>`;
         h+=`<div class="row r2"><button class="btn r" data-a="wrong">خطأ ✗</button><button class="btn c" data-a="showans">اكشف الجواب بدون نقاط</button></div>`;
@@ -553,7 +553,7 @@ function timerRow(sec,isFinal){
   return `<div class="tmr"><div class="t" id="cT">${Math.ceil(tRem()/1000)}</div><button class="btn ${run?'':'y'}" data-a="tgo">${run?'إيقاف مؤقت':(S.t.rem>0&&S.t.rem<S.t.dur?'استئناف':'ابدأ '+sec+'ث')}</button><button class="btn" data-a="treset" data-v="${sec}">إعادة</button></div>`;
 }
 function nextId(){const ep=EPS[S.ep];if(S.r.id[0]!=='r')return ep.rounds.map((_,i)=>'r'+i).find(id=>!S.r.done[id])||null;const i=+S.r.id.slice(1)+1;return i<ep.rounds.length?'r'+i:null}
-function rGiver(){const g=S.r.gt;return S.r.shown||S.r.rev>=5||!(g===0||g===1)?-1:g}
+function rGiver(){const g=S.r.gt;return S.r.shown||S.r.rev>=5||!(g===0||g===1||g===2)?-1:g}
 function fGvs(){return Array.isArray(S.f.gvs)?S.f.gvs:[S.f.gv===0,S.f.gv===1]}
 function loadRound(id){S.r={id,rev:0,shown:false,win:-1,pts:0,done:S.r.done,gt:-1};setTimer(0,false)}
 /* final scoring: 100 per correct letter; every letter before time runs out = double */
@@ -741,7 +741,7 @@ function initGiver(){
         if(r.ans)h='<div class="l">انتهت الجولة</div><div class="s">بانتظار الجولة الجاية…</div>';
         else if(r.rev>=5)h='<div class="l">انكشفت كل المفاتيح</div><div class="s">بانتظار الجواب…</div>';
         else if(!(r.gt>=0))h=`<div class="l">بانتظار المقدّم</div><div class="s">مفتاح ${r.gn} ما انرسل للحين</div>`;
-        else if(r.gt===me)h=`<div class="l">مفتاح ${r.gn} · لمّح لخويك</div><div class="w">${esc(r.gk||'')}</div><div class="s">${esc(G.teams[me]?G.teams[me].n:'')}</div>`;
+        else if(r.gt===me||r.gt===2)h=`<div class="l">مفتاح ${r.gn} · لمّح لخويك</div><div class="w">${esc(r.gk||'')}</div><div class="s">${esc(G.teams[me]?G.teams[me].n:'')}</div>`;
         else h=`<div class="l">مو دورك</div><div class="s">يلمّح الحين: ${esc(G.teams[r.gt]?G.teams[r.gt].n:'')}</div>`;
       }else if(G.phase==='final'){const f=G.f,on=Array.isArray(f.gvs)&&f.gvs[me]&&Array.isArray(f.gws);
         h=!on?'<div class="l">الكلمات مخفية</div><div class="s">بانتظار المقدّم</div>':`<div class="gt">${NM[me]}</div><div class="gg">${f.items.map((x,i)=>`<div class="gc ${x.st===1?'ok':''} ${i===f.cur&&x.st!==1&&!f.over?'cur':''}"><b>${esc(x.l)}</b><span>${esc(f.gws[i]||'')}</span></div>`).join('')}</div>`;
