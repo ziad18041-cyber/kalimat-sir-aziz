@@ -84,6 +84,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .key1{position:relative;width:calc(var(--u)*72);height:calc(var(--u)*21.5);border-radius:calc(var(--u)*2.6);background:var(--deep);display:grid;place-items:center;}
 .key1.on{background:var(--cream);color:var(--deep)}
 .key1.fresh{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+.key1 .kt1{position:absolute;bottom:calc(var(--u)*-2.4);left:50%;transform:translateX(-50%);background:var(--grn);color:#062a17;font:calc(var(--u)*2.4) Lalezar;padding:calc(var(--u)*.5) calc(var(--u)*2) calc(var(--u)*.1);border-radius:99px;white-space:nowrap;box-shadow:0 calc(var(--u)*.4) 0 #1a7a46}
 .key1 .w1{font:calc(var(--u)*13) Lalezar;line-height:1;padding-top:calc(var(--u)*2.4);text-align:center}
 .key1 .v1.off{background:#5e8f8e;color:var(--deep)}
 .key1 .v1{position:absolute;top:calc(var(--u)*-2.6);left:50%;transform:translateX(-50%);background:var(--yel);color:var(--deep);font:calc(var(--u)*3.6) Lalezar;padding:calc(var(--u)*.7) calc(var(--u)*2.4) calc(var(--u)*.1);border-radius:99px}
@@ -230,6 +231,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .tmr .btn{flex:1}
 .fsets button{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;line-height:1.2}
 .fsets button small{font-size:11px;opacity:.75;font-weight:700}
+.lbl{font-weight:800;font-size:14px;margin:12px 2px -2px;opacity:.9}
 .gsend{background:var(--deep2);border-radius:12px;padding:10px;margin-top:10px}
 .gsend .gs-t{font-weight:700;font-size:14px;margin-bottom:2px}.gsend b{color:var(--yel)}
 .gsend .btn{min-height:44px;font-size:14px;padding:0 6px}
@@ -451,7 +453,7 @@ function pack(){
   const p=puzzle(S.r.id)||{label:'',dec:false,a:'',k:['','','','','']};
   const fi=S.f.items,cur=fi[S.f.cur];
   return {sid:S.sid,v:S.v,at:S.at||0,phase:S.phase,ep:(EPS[S.ep]||EPS[0]).name,teams:S.teams,showWin:S.showWin,
-   r:{label:p.label,dec:p.dec,keys:p.k.map((w,i)=>i<S.r.rev?w:null),rev:S.r.rev,ans:S.r.shown?p.a:null,win:S.r.win,pts:S.r.pts,mult:p.dec&&S.cfg.dbl?2:1,gt:rGiver(),gk:rGiver()>=0?p.k[S.r.rev]:null,gn:S.r.rev+1},
+   r:{label:p.label,dec:p.dec,keys:p.k.map((w,i)=>i<S.r.rev?w:null),kw:(S.r.kw||[]).slice(0,S.r.rev),rev:S.r.rev,ans:S.r.shown?p.a:null,win:S.r.win,pts:S.r.pts,mult:p.dec&&S.cfg.dbl?2:1,gt:rGiver(),gk:rGiver()>=0?p.k[S.r.rev]:null,gn:S.r.rev+1},
    t:{run:S.t.run,rem:tRem(),dur:S.t.dur},
    f:{team:S.f.team,cur:S.f.cur,over:S.f.over,gvs:fGvs(),gws:fGvs().some(Boolean)?S.f.items.map(x=>x.ub?x.b:x.w):null,pts:S.f.pts||0,dbl:fAll()&&!S.f.to,items:fi.map(x=>({l:x.l,st:x.st})),gw:cur?(cur.ub?cur.b:cur.w):'',gl:cur?cur.l:''},
    fx:S.fx};
@@ -518,8 +520,11 @@ function renderC(){applyZoom();
       const val=rev?VALS[rev-1]*mult:0;
       if(!S.r.shown){
         if(rev<5)h+=`<div class="gsend"><div class="gs-t">مفتاح ${rev+1} (${esc(p.k[rev])}): ${rGiver()<0?'مخفي عن الفريقين':'<b>ظاهر الحين عند الفريقين</b>'}</div><div class="row r2"><button class="btn ${rGiver()<0?'y':'c'}" data-a="rgsend" data-v="2" ${rGiver()<0?'':'disabled'}>أظهره للفريقين</button><button class="btn" data-a="rgsend" data-v="-1" ${rGiver()<0?'disabled':''}>إخفاء</button></div></div>`;
-        h+=`<div class="row"><button class="btn y xl" data-a="reveal" ${rev>=5?'disabled':''}>${rev>=5?'انكشفت كل المفاتيح':`اكشف مفتاح ${rev+1} (${VALS[rev]*mult})`}</button></div>`;
-        h+=`<div class="row r2">${T.map((t,i)=>`<button class="btn g xl" data-a="win" data-t="${i}" ${rev?'':'disabled'}>صح ✓ ${esc(t.n)}${rev?' +'+val:''}</button>`).join('')}</div>`;
+        if(rev<5){
+          h+=`<div class="lbl">مفتاح ${rev+1} (${esc(p.k[rev])}) · مين جاوبه؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn g xl" data-a="kwin" data-t="${i}">✓ ${esc(t.n)} +${VALS[rev]*mult}</button>`).join('')}</div>`;
+          h+=`<div class="row"><button class="btn y" data-a="reveal">اكشف مفتاح ${rev+1} بدون نقاط</button></div>`;
+        }else h+=`<div class="row"><button class="btn y" disabled>انكشفت كل المفاتيح</button></div>`;
+        h+=`<div class="lbl">كلمة السر (${esc(p.a)}) · مين حلّها؟</div><div class="row r2">${T.map((t,i)=>`<button class="btn c" data-a="win" data-t="${i}" ${rev?'':'disabled'}>✓ ${esc(t.n)}${rev?' +'+val:''}</button>`).join('')}</div>`;
         h+=`<div class="row r2"><button class="btn r" data-a="wrong">خطأ ✗</button><button class="btn c" data-a="showans">اكشف الجواب بدون نقاط</button></div>`;
       }else{
         h+=`<p class="note">${S.r.win>=0?`انحسبت ${S.r.pts} نقطة لـ${esc(T[S.r.win].n)}.`:'انكشف الجواب بدون نقاط.'}</p>`;
@@ -602,7 +607,7 @@ function doAct(a,d){
   case 'home':location.hash='';break;
   case 'fgv':act(()=>{const g=fGvs().slice();g[+d.v]=!g[+d.v];S.f.gvs=g;delete S.f.gv},'');break;
   case 'rreset':if(!rConfirm){rConfirm=true;renderC();setTimeout(()=>{if(rConfirm){rConfirm=false;renderC()}},4000);break}
-    rConfirm=false;act(()=>{if(S.r.win>=0)S.teams[S.r.win].s-=(S.r.pts||0);const d=S.r.done;delete d[S.r.id];S.r={id:S.r.id,rev:0,shown:false,win:-1,pts:0,done:d,gt:-1};setTimer(0,false)},'whoosh');break;
+    rConfirm=false;act(()=>{if(S.r.win>=0)S.teams[S.r.win].s-=(S.r.pts||0);(S.r.kpt||[0,0]).forEach((v,i)=>{S.teams[i].s-=v});const d=S.r.done;delete d[S.r.id];S.r={id:S.r.id,rev:0,shown:false,win:-1,pts:0,done:d,gt:-1};setTimer(0,false)},'whoosh');break;
   case 'rgsend':act(()=>{S.r.gt=+d.v},'');break;
   case 'fedit':fEdit=!fEdit;fErr='';renderC();break;
   case 'fsave':{const rows=S.f.items.map((x,i)=>[($('fL'+i).value||'').trim(),($('fW'+i).value||'').trim()]);
@@ -621,7 +626,8 @@ function doAct(a,d){
   case 'phase':act(()=>{S.phase=d.v;S.showWin=false;if(d.v==='final'){setTimer(S.cfg.ft,false)}else if(d.v!=='round'){setTimer(0,false)}else if(!S.r.rev&&!S.r.shown){setTimer(0,false)}},d.v==='scores'||d.v==='intro'?'whoosh':'whoosh');break;
   case 'pts':act(()=>{T[+d.t].s+=+d.v},'');break;
   case 'round':act(()=>loadRound(d.v),'whoosh');break;
-  case 'reveal':if(S.r.rev<5)act(()=>{S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'reveal');break;
+  case 'kwin':if(S.r.rev<5)act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev]*m,t=+d.t;T[t].s+=v;S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=t;S.r.kp=(S.r.kp||0);S.r.kpt=S.r.kpt||[0,0];S.r.kpt[t]+=v;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'correct');break;
+  case 'reveal':if(S.r.rev<5)act(()=>{S.r.kw=(S.r.kw||[]).slice(0,S.r.rev);S.r.kw[S.r.rev]=-1;S.r.rev++;S.r.gt=-1;setTimer(S.cfg.rt,true)},'reveal');break;
   case 'win':act(()=>{const p=puzzle(S.r.id),m=p.dec&&S.cfg.dbl?2:1,v=VALS[S.r.rev-1]*m;T[+d.t].s+=v;S.r.win=+d.t;S.r.pts=v;S.r.shown=true;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'correct');break;
   case 'wrong':act(()=>{},'wrong');break;
   case 'showans':act(()=>{S.r.shown=true;S.r.win=-1;S.r.done[S.r.id]=1;S.t.run=false;S.t.rem=tRem()},'answer');break;
@@ -694,7 +700,7 @@ function renderInto(st,R,p,first){
     h=teamBar(R,p)+`<div class="body r1">
     ${r.dec||r.mult>1?`<div class="rtitle">${r.dec?'<span class="tag">جولة حاسمة</span>':''}${r.mult>1?'<span class="tag" style="background:var(--yel);color:var(--deep);box-shadow:none">النقاط ×2</span>':''}</div>`:''}
     <div class="ans1 ${r.ans?'shown':''} ${r.ans&&!(same&&pr.ans)?'fresh':''}">${r.ans?esc(r.ans):'؟ ؟ ؟'}</div>
-    <div class="key1 ${w?'on':''} ${changed?'fresh':''}"><span class="v1 ${w?'':'off'}">${[500,400,300,200,100][Math.max(ci,0)]*r.mult}</span><div class="w1">${w?esc(w):''}</div></div>
+    <div class="key1 ${w?'on':''} ${changed?'fresh':''}"><span class="v1 ${w?'':'off'}">${[500,400,300,200,100][Math.max(ci,0)]*r.mult}</span><div class="w1">${w?esc(w):''}</div>${w&&r.kw&&r.kw[ci]>=0&&R.teams[r.kw[ci]]?`<div class="kt1">${esc(R.teams[r.kw[ci]].n)} +${[500,400,300,200,100][ci]*r.mult}</div>`:''}</div>
     </div>`;
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
