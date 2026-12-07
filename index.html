@@ -311,7 +311,7 @@ const EXTRA_FINALS=[
 [['ض','ضرس','ضبع'],['ط','طاووس','طائرة'],['ظ','ظبي','ظهر'],['ع','عقرب','علم'],['غ','غراب','غسالة'],['ف','فراولة','فنجان'],['ق','قطة','قلم'],['ك','كرسي','كعك'],['ل','ليمون','لعبة'],['م','موز','مفتاح']],
 [['ع','عسل','عين'],['غ','غواصة','غترة'],['ف','فأر','فيل'],['ق','قمر','قارب'],['ك','كمثرى','كتاب'],['ل','لحم','لؤلؤ'],['م','مطر','ملعقة'],['ن','نمر','نخلة'],['ه','هدهد','هاتف'],['و','وردة','وسادة']]
 ];
-let FOV=null,fEdit=false,fErr='';
+let FOV=null,fEdit=false,fErr='',rConfirm=false;
 const fov=()=>FOV||(FOV=store.get('kalima-fov',{}));
 const fGroups=()=>[(EPS[S.ep]||EPS[0]).final].concat(EXTRA_FINALS.map((g,i)=>fov()[i+1]||g));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -524,6 +524,7 @@ function renderC(){applyZoom();
       }
       h+=timerRow(S.cfg.rt);
       h+=`<p class="note">كشف أي مفتاح يشغّل عدّاد ${S.cfg.rt} ثانية تلقائيًا (تغيّره من الإعداد، و0 يلغيه).</p>`;
+      h+=`<div class="row"><button class="btn r" data-a="rreset">${rConfirm?'متأكد؟ اضغط مرة ثانية':'↺ إعادة الجولة من الصفر'}</button></div>`;
     }
     h+=`</div>`;
   }else if(S.phase==='final'){
@@ -597,6 +598,8 @@ function doAct(a,d){
   case 'fset':{const g=fGroups()[+d.v];if(!g)break;act(()=>{S.f.set=+d.v;S.f.items=g.map(x=>({l:x[0],w:x[1],b:x[2],st:0,ub:false}));S.f.to=false;fScore();S.f.cur=0;S.f.over=false;setTimer(S.cfg.ft,false)},'whoosh');break}
   case 'home':location.hash='';break;
   case 'fgv':act(()=>{const g=fGvs().slice();g[+d.v]=!g[+d.v];S.f.gvs=g;delete S.f.gv},'');break;
+  case 'rreset':if(!rConfirm){rConfirm=true;renderC();setTimeout(()=>{if(rConfirm){rConfirm=false;renderC()}},4000);break}
+    rConfirm=false;act(()=>{if(S.r.win>=0)S.teams[S.r.win].s-=(S.r.pts||0);const d=S.r.done;delete d[S.r.id];S.r={id:S.r.id,rev:0,shown:false,win:-1,pts:0,done:d,gt:0};setTimer(0,false)},'whoosh');break;
   case 'rgswap':act(()=>{S.r.gt=(S.r.gt||0)^1},'');break;
   case 'fedit':fEdit=!fEdit;fErr='';renderC();break;
   case 'fsave':{const rows=S.f.items.map((x,i)=>[($('fL'+i).value||'').trim(),($('fW'+i).value||'').trim()]);
