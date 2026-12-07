@@ -234,6 +234,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .kas{display:flex;gap:4px;margin-inline-start:8px}
 .kas button{white-space:nowrap;min-height:34px;padding:0 10px;border-radius:8px;background:rgba(4,64,64,.35);font-weight:800;font-size:12px;color:inherit;border:1.5px solid currentColor;opacity:.75}
 .kas button.on{background:var(--grn);color:#062a17;border-color:var(--grn);opacity:1}
+.bld{display:block;opacity:.55;font-size:11px;font-weight:700}
 .lbl{font-weight:800;font-size:14px;margin:12px 2px -2px;opacity:.9}
 .gsend{background:var(--deep2);border-radius:12px;padding:10px;margin-top:10px}
 .gsend .gs-t{font-weight:700;font-size:14px;margin-bottom:2px}.gsend b{color:var(--yel)}
@@ -305,6 +306,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid v
 {
 /* ================= data ================= */
 const VALS=[500,400,300,200,100];
+const BUILD='7 ديسمبر 7:56م';
 const DATA_VER='51r-2';
 const DEFAULT_EPS=[
 {name:'كلمة السر',
@@ -499,7 +501,7 @@ function applyZoom(){document.documentElement.style.setProperty('--cz',cZoom)}
 function renderC(){applyZoom();
   const ep=EPS[S.ep]||EPS[0],T=S.teams;
   const tabs=[['intro','البداية'],['round','الجولات'],['final','الأخيرة'],['scores','النتيجة']];
-  let h=`<div class="ch"><img src="logo-aziz.png" alt=""><div class="st" id="net1"></div><div class="zm"><button data-a="zoom" data-v="-1">−</button><span>${Math.round(cZoom*100)}%</span><button data-a="zoom" data-v="1">+</button></div><button class="btn" data-a="home">الرئيسية</button><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
+  let h=`<div class="ch"><img src="logo-aziz.png" alt=""><div class="st"><span id="net1"></span><small class="bld">نسخة ${BUILD}</small></div><div class="zm"><button data-a="zoom" data-v="-1">−</button><span>${Math.round(cZoom*100)}%</span><button data-a="zoom" data-v="1">+</button></div><button class="btn" data-a="home">الرئيسية</button><button class="btn" data-a="tab" data-v="${cTab==='set'?'play':'set'}">${cTab==='set'?'رجوع':'الإعداد'}</button></div>`;
   $('ctl').classList.toggle('set',cTab==='set');
   if(cTab==='set'){$('ctl').innerHTML=h+renderSet();bindC();renderNet();return}
   h+=`<div class="pvw"><div class="pvh"><span>اللي يشوفونه على الشاشة الحين</span><button data-a="pv">${pvOn?'إخفاء':'إظهار المعاينة'}</button></div><button class="khb ${kHide?'on':''}" data-a="kh">${kHide?'🔒 المفاتيح الجاية مخفية — اضغط لإظهارها':'👁 كل المفاتيح ظاهرة — اضغط لإخفاء الجاية'}</button>${pvOn?'<div class="pv"><div class="stage" id="pvStage"></div></div>':''}</div>`;
@@ -518,7 +520,7 @@ function renderC(){applyZoom();
       }else{
         h+=timerRow(S.cfg.rt);
         h+=`<div class="secret"><b>${esc(p.a)}</b><span>${esc(p.label)}${p.dec?' · حاسمة':''}${mult>1?' · نقاط ×2':''}<br>الجواب لك فقط</span></div>`;
-        h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em>${i<=rev&&i<5?`<span class="kas">${T.map((t,ti)=>`<button class="${(S.r.kw||[])[i]===ti&&i<rev?'on':''}" data-a="kassign" data-v="${i}" data-t="${ti}">${esc(t.n)}</button>`).join('')}</span>`:''}</div>`).join('')}</div>`;
+        h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em>${i<rev&&i<5?`<span class="kas">${T.map((t,ti)=>`<button class="${(S.r.kw||[])[i]===ti&&i<rev?'on':''}" data-a="kassign" data-v="${i}" data-t="${ti}">${esc(t.n)}</button>`).join('')}</span>`:''}</div>`).join('')}</div>`;
         h+=`<div class="row"><button class="btn" data-a="kedit">✏️ عدّل الجواب والمفاتيح</button></div>`;
       }
       const val=rev?VALS[rev-1]*mult:0;
