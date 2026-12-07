@@ -446,7 +446,7 @@ function pack(){
   return {sid:S.sid,v:S.v,at:S.at||0,phase:S.phase,ep:(EPS[S.ep]||EPS[0]).name,teams:S.teams,showWin:S.showWin,
    r:{label:p.label,dec:p.dec,keys:p.k.map((w,i)=>i<S.r.rev?w:null),rev:S.r.rev,ans:S.r.shown?p.a:null,win:S.r.win,pts:S.r.pts,mult:p.dec&&S.cfg.dbl?2:1},
    t:{run:S.t.run,rem:tRem(),dur:S.t.dur},
-   f:{team:S.f.team,cur:S.f.cur,over:S.f.over,gv:S.f.gv>=0?S.f.gv:-1,gws:S.f.gv>=0?S.f.items.map(x=>x.ub?x.b:x.w):null,pts:S.f.pts||0,dbl:fAll()&&!S.f.to,items:fi.map(x=>({l:x.l,st:x.st,w:x.st===1?(x.ub?x.b:x.w):null})),gw:cur?(cur.ub?cur.b:cur.w):'',gl:cur?cur.l:''},
+   f:{team:S.f.team,cur:S.f.cur,over:S.f.over,gv:S.f.gv>=0?S.f.gv:-1,gws:S.f.gv>=0?S.f.items.map(x=>x.ub?x.b:x.w):null,pts:S.f.pts||0,dbl:fAll()&&!S.f.to,items:fi.map(x=>({l:x.l,st:x.st})),gw:cur?(cur.ub?cur.b:cur.w):'',gl:cur?cur.l:''},
    fx:S.fx};
 }
 function broadcast(){send('state',pack())}
@@ -685,7 +685,7 @@ function renderInto(st,R,p,first){
   }else if(R.phase==='final'){
     const f=R.f,pf=p.f||{items:[]},n=f.items.length||1,rows=Math.ceil(n/7),cols=Math.ceil(n/rows);
     const ts=Math.min(94/cols,33/rows)-1;
-    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}">${x.st===1&&x.w?`<span class="fw">${esc(x.w)}</span>`:`<span class="fl">${esc(x.l)}</span>`}</div>`});
+    const tiles=f.items.map((x,i)=>{const was=pf.items[i];return `<div class="ft ${x.st===1?'ok':''} ${was&&was.st!==x.st?'fresh':''}"><span class="fl">${esc(x.l)}</span></div>`});
     h=`<div class="fz" style="--ts:calc(var(--u)*${ts.toFixed(2)})"><div class="fts" style="grid-template-columns:repeat(${cols},var(--ts))">${tiles.join('')}</div>
     <div class="frow"><div class="fbig tring"><b class="tnum"></b></div><div class="fbig fpts ${f.dbl?'dbl':''}">${f.dbl?'<small>كاملة! دبل</small>':''}<b>${f.pts||0}</b></div></div></div>`;
   }else{
