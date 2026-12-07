@@ -516,6 +516,7 @@ function renderC(){applyZoom();
         h+=`<div class="kedit"><label>الجواب</label><input id="kA" type="text" value="${esc(p.a)}">${p.k.map((w,i)=>`<label>مفتاح ${i+1} (${VALS[i]*mult})</label><input id="kK${i}" type="text" value="${esc(w)}">`).join('')}
         ${kErr?`<p class="note" style="color:#ffb4a8">${kErr}</p>`:''}<div class="row r2"><button class="btn g" data-a="ksave">حفظ ✓</button><button class="btn" data-a="kedit">إلغاء</button></div></div>`;
       }else{
+        h+=timerRow(S.cfg.rt);
         h+=`<div class="secret"><b>${esc(p.a)}</b><span>${esc(p.label)}${p.dec?' · حاسمة':''}${mult>1?' · نقاط ×2':''}<br>الجواب لك فقط</span></div>`;
         h+=`<div class="klist">${p.k.map((w,i)=>`<div class="krow ${i<rev?'on':''} ${i===rev&&!S.r.shown?'nx':''}"><span>مفتاح ${i+1}: ${kHide&&i>rev&&!S.r.shown?'<i class="kx">● ● ●</i>':`<b>${esc(w)}</b>`}</span><em>${VALS[i]*mult}</em>${i<=rev&&i<5?`<span class="kas">${T.map((t,ti)=>`<button class="${(S.r.kw||[])[i]===ti&&i<rev?'on':''}" data-a="kassign" data-v="${i}" data-t="${ti}">${esc(t.n)}</button>`).join('')}</span>`:''}</div>`).join('')}</div>`;
         h+=`<div class="row"><button class="btn" data-a="kedit">✏️ عدّل الجواب والمفاتيح</button></div>`;
@@ -533,7 +534,6 @@ function renderC(){applyZoom();
         h+=`<p class="note">${S.r.win>=0?`انحسبت ${S.r.pts} نقطة لـ${esc(T[S.r.win].n)}.`:'انكشف الجواب بدون نقاط.'}</p>`;
         h+=`<div class="row"><button class="btn y xl" data-a="next">${nextId()?'الجولة التالية':'انتقل للجولة الأخيرة'}</button></div>`;
       }
-      h+=timerRow(S.cfg.rt);
       h+=`<p class="note">كشف أي مفتاح يشغّل عدّاد ${S.cfg.rt} ثانية تلقائيًا (تغيّره من الإعداد، و0 يلغيه).</p>`;
       h+=`<div class="row"><button class="btn r" data-a="rreset">${rConfirm?'متأكد؟ اضغط مرة ثانية':'↺ إعادة الجولة من الصفر'}</button></div>`;
     }
